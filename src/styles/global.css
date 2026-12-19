@@ -898,8 +898,23 @@ p {
 .article-body table {
 	display: block;
 	width: 100%;
+	margin: 0 0 1.25em;
 	overflow-x: auto;
 	border-collapse: collapse;
+}
+
+.article-body th,
+.article-body td {
+	padding: 10px 12px;
+	border: 1px solid var(--p-hairline);
+	text-align: left;
+	vertical-align: top;
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+.article-body th {
+	font-weight: 500;
 }
 
 .article-body img {
