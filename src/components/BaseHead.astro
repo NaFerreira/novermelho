@@ -2,28 +2,70 @@
 // Importa o CSS global aqui para que todas as páginas o recebam via BaseHead.
 import '../styles/global.css';
 import { Font } from 'astro:assets';
-import { SITE_TITLE } from '../consts';
+import {
+	SITE_AUTHOR,
+	SITE_AUTHOR_PATH,
+	SITE_DESCRIPTION,
+	SITE_OG_IMAGE,
+	SITE_TITLE,
+} from '../consts';
+import { absoluteUrl, globalGraphLd, serializeJsonLd, siteOrigin } from '../lib/seo';
 
 interface Props {
 	title: string;
 	description: string;
 	image?: string | null;
+	imageAlt?: string | null;
+	imageWidth?: number | null;
+	imageHeight?: number | null;
 	type?: 'website' | 'article';
 	noindex?: boolean;
+	publishedTime?: string | null;
+	modifiedTime?: string | null;
+	section?: string | null;
 }
 
-const { title, description, image = null, type = 'website', noindex = false } = Astro.props;
+const {
+	title,
+	description,
+	image = null,
+	imageAlt = null,
+	imageWidth = null,
+	imageHeight = null,
+	type = 'website',
+	noindex = false,
+	publishedTime = null,
+	modifiedTime = null,
+	section = null,
+} = Astro.props;
+
 const site = Astro.site ?? new URL(Astro.url.origin);
+const origin = siteOrigin(Astro.site, new URL(Astro.url.origin));
 const canonicalURL = new URL(Astro.url.pathname, site);
 const rssURL = new URL('rss.xml', site);
-const ogImageURL = image ? new URL(image, site).toString() : null;
+const authorURL = absoluteUrl(Astro.site, new URL(Astro.url.origin), SITE_AUTHOR_PATH);
+
+const resolvedImageURL = absoluteUrl(Astro.site, new URL(Astro.url.origin), image ?? SITE_OG_IMAGE);
+const resolvedImageAlt =
+	imageAlt ?? `${SITE_TITLE} — finanças pessoais em português claro`;
+const resolvedImageWidth = image && imageWidth ? imageWidth : 1200;
+const resolvedImageHeight = image && imageHeight ? imageHeight : 630;
+const globalLd = globalGraphLd(origin);
 ---
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="theme-color" content="#e2e2e2" />
+<meta
+	name="robots"
+	content={noindex
+		? 'noindex, follow'
+		: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+/>
+<meta name="author" content={SITE_AUTHOR} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" href="/favicon.ico" />
+<link rel="icon" sizes="32x32" href="/favicon.ico" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={rssURL} />
 <meta name="generator" content={Astro.generator} />
@@ -35,14 +77,33 @@ const ogImageURL = image ? new URL(image, site).toString() : null;
 <title>{title}</title>
 <meta name="description" content={description} />
 
+<meta property="og:site_name" content={SITE_TITLE} />
 <meta property="og:type" content={type} />
 {!noindex && <meta property="og:url" content={canonicalURL} />}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-{ogImageURL && <meta property="og:image" content={ogImageURL} />}
-{!noindex && <meta property="og:locale" content="pt_BR" />}
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:image" content={resolvedImageURL} />
+<meta property="og:image:width" content={String(resolvedImageWidth)} />
+<meta property="og:image:height" content={String(resolvedImageHeight)} />
+<meta property="og:image:alt" content={resolvedImageAlt} />
+{
+	type === 'article' && publishedTime && (
+		<meta property="article:published_time" content={publishedTime} />
+	)
+}
+{
+	type === 'article' && modifiedTime && (
+		<meta property="article:modified_time" content={modifiedTime} />
+	)
+}
+{type === 'article' && section && <meta property="article:section" content={section} />}
+{type === 'article' && <meta property="article:author" content={authorURL} />}
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-{ogImageURL && <meta name="twitter:image" content={ogImageURL} />}
+<meta name="twitter:image" content={resolvedImageURL} />
+<meta name="twitter:image:alt" content={resolvedImageAlt} />
+
+<script type="application/ld+json" set:html={serializeJsonLd(globalLd)} />

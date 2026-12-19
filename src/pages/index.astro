@@ -3,7 +3,8 @@ import NewsletterForm from '../components/NewsletterForm.astro';
 import PostListing from '../components/PostListing.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getCategories, getCategoryMap, getPublishedPosts, toCardData } from '../lib/posts';
+import { getCategories, getCategoryMap, getPublishedPosts, POSTS_PER_PAGE, toCardData } from '../lib/posts';
+import { absoluteUrl, blogLd, siteOrigin } from '../lib/seo';
 
 const posts = await getPublishedPosts();
 const categoryMap = await getCategoryMap();
@@ -17,9 +18,26 @@ const editoriasFact =
 	categoryNames.length > 0
 		? `${categoryNames.length} ${categoryNames.length === 1 ? 'editoria' : 'editorias'}: ${new Intl.ListFormat('pt-BR', { style: 'long', type: 'conjunction' }).format(categoryNames)}.`
 		: null;
+
+const origin = siteOrigin(Astro.site, new URL(Astro.url.origin));
+const homeUrl = absoluteUrl(Astro.site, new URL(Astro.url.origin), '/');
+const jsonLd = blogLd({
+	origin,
+	url: homeUrl,
+	description: SITE_DESCRIPTION,
+	posts: cards.slice(0, POSTS_PER_PAGE).map((post) => ({
+		slug: post.slug,
+		title: post.title,
+		pubDate: post.pubDate,
+	})),
+});
 ---
 
-<BaseLayout title={`${SITE_TITLE}: finanças pessoais em português claro`} description={SITE_DESCRIPTION}>
+<BaseLayout
+	title={`${SITE_TITLE}: finanças pessoais em português claro`}
+	description={SITE_DESCRIPTION}
+	jsonLd={jsonLd}
+>
 	<section class="home-hero">
 		<div class="wrap">
 			<h1>Finanças pessoais em português claro</h1>

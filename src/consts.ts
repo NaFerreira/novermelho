@@ -3,3 +3,7 @@
 export const SITE_TITLE = 'novermelho';
 export const SITE_DESCRIPTION =
 	'Finanças pessoais em português claro: impostos, tarifas, curiosidades e o seu dinheiro explicados sem economês.';
+export const SITE_AUTHOR = 'Natan Borges Ferreira';
+export const SITE_AUTHOR_PATH = '/sobre/';
+export const SITE_OG_IMAGE = '/og-default.png';
+export const SITE_LOGO = '/logo.png';

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://novermelho.blog.naferreira.com.br/sitemap-index.xml

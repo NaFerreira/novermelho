@@ -1,0 +1,67 @@
+---
+import { siteConfig } from '../config/site';
+import { SITE_TITLE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { absoluteUrl, aboutPageLd, siteOrigin } from '../lib/seo';
+
+const contact = siteConfig.policy.controllerContact;
+const title = `Sobre o novermelho | ${SITE_TITLE}`;
+const description =
+	'Conheça o novermelho, quem escreve e como os artigos de finanças pessoais são produzidos.';
+const origin = siteOrigin(Astro.site, new URL(Astro.url.origin));
+const url = absoluteUrl(Astro.site, new URL(Astro.url.origin), Astro.url.pathname);
+const jsonLd = aboutPageLd({
+	origin,
+	url,
+	name: 'Sobre o novermelho',
+	description,
+	email: contact || null,
+});
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+	<section class="page-narrow about">
+		<div class="wrap">
+			<h1>Sobre o novermelho</h1>
+			<p>
+				O novermelho é um blog de finanças pessoais escrito em português claro para quem vive de
+				salário. Aqui você encontra explicações sobre impostos, tarifas, contas do dia a dia e
+				curiosidades sobre o dinheiro, sem economês.
+			</p>
+
+			<h2>Quem escreve</h2>
+			<p>O blog é escrito e mantido por Natan Borges Ferreira.</p>
+			{
+				contact && (
+					<p>
+						Dúvidas, correções e sugestões podem ser enviadas para <a
+							href={`mailto:${contact}`}>{contact}</a
+						>.
+					</p>
+				)
+			}
+
+			<h2>Como o conteúdo é produzido</h2>
+			<p>
+				Cada artigo explica um assunto do dia a dia financeiro com linguagem simples e, quando
+				faz sentido, indica as fontes consultadas para você conferir os números e as regras.
+			</p>
+			<p>
+				O conteúdo tem caráter educativo e informativo: não é recomendação de investimento,
+				consultoria financeira nem promessa de resultado. Regras, tarifas e valores podem
+				mudar; confirme sempre nos canais oficiais do órgão, banco ou empresa envolvidos.
+			</p>
+
+			<h2>Privacidade e transparência</h2>
+			<p>
+				Nenhuma ferramenta de medição ou anúncio é carregada antes do seu consentimento. Saiba
+				como os dados são tratados na <a href="/politica-de-privacidade/">Política de Privacidade</a>.
+			</p>
+			<p>
+				Para acompanhar os artigos, use o <a href="/rss.xml">feed RSS</a> ou volte para a <a
+					href="/">página inicial</a
+				>.
+			</p>
+		</div>
+	</section>
+</BaseLayout>

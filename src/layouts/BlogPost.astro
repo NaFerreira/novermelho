@@ -4,7 +4,8 @@ import type { ImageMetadata } from 'astro';
 import AdSlot from '../components/AdSlot.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
-import { SITE_TITLE } from '../consts';
+import { SITE_AUTHOR, SITE_AUTHOR_PATH, SITE_OG_IMAGE, SITE_TITLE } from '../consts';
+import { absoluteUrl, blogPostingLd, breadcrumbLd, siteOrigin } from '../lib/seo';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
@@ -29,14 +30,57 @@ const {
 
 const isArticle = typeof categoryName === 'string';
 const pageTitle = isArticle ? `${title} | ${SITE_TITLE}` : title;
+const site = Astro.site ?? new URL(Astro.url.origin);
+const origin = siteOrigin(Astro.site, new URL(Astro.url.origin));
+const canonicalURL = new URL(Astro.url.pathname, site).toString();
+const publishedISO = pubDate.toISOString();
+const modifiedISO = (updatedDate ?? pubDate).toISOString();
+
 const ogImage = isArticle && heroImage ? heroImage.src : null;
+const ogImageAlt = isArticle && heroImage ? heroImageAlt : null;
+const ogImageWidth = isArticle && heroImage ? heroImage.width : null;
+const ogImageHeight = isArticle && heroImage ? heroImage.height : null;
+
+const articleImageURL = heroImage
+	? absoluteUrl(Astro.site, new URL(Astro.url.origin), heroImage.src)
+	: absoluteUrl(Astro.site, new URL(Astro.url.origin), SITE_OG_IMAGE);
+const articleImageWidth = heroImage ? heroImage.width : 1200;
+const articleImageHeight = heroImage ? heroImage.height : 630;
+
+const jsonLd = isArticle
+	? [
+			blogPostingLd({
+				origin,
+				url: canonicalURL,
+				title,
+				description,
+				datePublished: publishedISO,
+				dateModified: modifiedISO,
+				categoryName,
+				imageUrl: articleImageURL,
+				imageWidth: articleImageWidth,
+				imageHeight: articleImageHeight,
+			}),
+			breadcrumbLd([
+				{ name: 'Home', url: `${origin}/` },
+				{ name: title, url: canonicalURL },
+			]),
+		]
+	: null;
 ---
 
 <BaseLayout
 	title={pageTitle}
 	description={description}
 	image={ogImage}
+	imageAlt={ogImageAlt}
+	imageWidth={ogImageWidth}
+	imageHeight={ogImageHeight}
 	type={isArticle ? 'article' : 'website'}
+	publishedTime={isArticle ? publishedISO : null}
+	modifiedTime={isArticle ? modifiedISO : null}
+	section={isArticle ? categoryName : null}
+	jsonLd={jsonLd}
 >
 	<article class="article" data-article data-article-title={isArticle ? title : undefined}>
 		<div class="wrap">
@@ -56,6 +100,13 @@ const ogImage = isArticle && heroImage ? heroImage.src : null;
 						updatedDate && (
 							<span>
 								Atualizado em <FormattedDate date={updatedDate} />
+							</span>
+						)
+					}
+					{
+						isArticle && (
+							<span>
+								Por <a href={SITE_AUTHOR_PATH} rel="author">{SITE_AUTHOR}</a>
 							</span>
 						)
 					}
