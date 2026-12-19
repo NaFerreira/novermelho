@@ -18,7 +18,7 @@ De um lado, o **Governo Federal** anunciou medidas para tentar segurar o impacto
 
 O Brasil produz boa parte do que consome, mas não é uma ilha. Segundo a Fecombustíveis, a Petrobras responde por cerca de 70% do suprimento interno, enquanto o país ainda precisa importar volumes relevantes — em torno de **30% do diesel** e **10% da gasolina**. Além disso, refinarias privadas e importadores costumam acompanhar cotações externas.
 
-![Gráfico de barras horizontais: o diesel tem 70% de produção nacional (Petrobras e refinarias) e 30% importado; a gasolina tem 90% de produção nacional (Petrobras e refinarias) e 10% importado (Fonte: Fecombustíveis)](../../assets/articles/combustiveis-2027/grafico-dependencia-importacao.jpg)
+![Gráfico de barras horizontais: o diesel tem 70% de produção nacional (Petrobras e refinarias) e 30% importado; a gasolina tem 90% de produção nacional (Petrobras e refinarias) e 10% importado (Fonte: Fecombustíveis)](../../assets/articles/combustiveis-2027/grafico_dependencia_importacao.jpg)
 
 Na prática, quando o barril dispara no exterior:
 
@@ -26,7 +26,7 @@ Na prática, quando o barril dispara no exterior:
 * **A conta anda em fila:** os postos não compram direto das refinarias; dependem das distribuidoras. Quando o custo sobe no meio do caminho, há pressão por repasse ou por entregas racionadas.
 * **O efeito dominó aparece:** em momentos de aperto, sindicatos regionais já relataram entregas parciais ou falhas pontuais em postos, e o preço do transporte pesa sobre a inflação geral.
 
-![Gráfico de barras comparando os preços médios da ANP antes do conflito e em março de 2026: o diesel subiu de R$ 6,03 para R$ 7,45 (+24%) e a gasolina de R$ 6,28 para R$ 6,78 (+8%)](../../assets/articles/combustiveis-2027/grafico-impacto-precos-anp.jpg)
+![Gráfico de barras comparando os preços médios da ANP antes do conflito e em março de 2026: o diesel subiu de R$ 6,03 para R$ 7,45 (+24%) e a gasolina de R$ 6,28 para R$ 6,78 (+8%)](../../assets/articles/combustiveis-2027/grafico_impacto_precos_anp.jpg)
 
 ---
 
@@ -48,7 +48,7 @@ Mesmo assim, esses mecanismos têm limite: quando o preço de fora sobe rápido 
 
 Enquanto o Planalto tentava criar um colchão de contenção, os governos estaduais — por meio do Confaz, espaço que reúne representantes dos estados e da União — aprovaram uma atualização para cima nas alíquotas fixas do **ICMS**, com vigência prevista para **1º de fevereiro de 2027**.
 
-![Infográfico comparando as medidas do governo federal (subvenção de R$ 2,12 por litro de diesel, Operação Carga Pesada com fiscalização e multas da ANP, Procons e Senacon, e monitoramento semanal de estoques pelo MME) com o aumento do ICMS estadual em 2027 (gasolina +R$ 0,07/L, óleo diesel +R$ 0,13/L e gás de cozinha +R$ 0,91 por botijão de 13 kg)](../../assets/articles/combustiveis-2027/infografico-federal-vs-estados.jpg)
+![Infográfico comparando as medidas do governo federal (subvenção de R$ 2,12 por litro de diesel, Operação Carga Pesada com fiscalização e multas da ANP, Procons e Senacon, e monitoramento semanal de estoques pelo MME) com o aumento do ICMS estadual em 2027 (gasolina +R$ 0,07/L, óleo diesel +R$ 0,13/L e gás de cozinha +R$ 0,91 por botijão de 13 kg)](../../assets/articles/combustiveis-2027/infografico_federal_vs_estados.webp)
 
 Na divulgação da Agência Brasil, os valores aprovados representam:
 
