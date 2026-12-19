@@ -924,6 +924,55 @@ p {
 	all: unset;
 }
 
+/* ---------- Chamada de apoio no fim do artigo ---------- */
+
+.support-cta {
+	margin-top: var(--s-8);
+	padding: var(--s-7) var(--s-6);
+	border-radius: var(--r-lg);
+	background: var(--p-inv-bg);
+	color: var(--p-inv-ink);
+}
+
+.support-cta h2 {
+	margin-bottom: var(--s-3);
+	color: var(--p-inv-ink);
+	font-size: clamp(1.75rem, 3vw, 2.5rem);
+	line-height: 1.1;
+}
+
+.support-cta p {
+	max-width: 58ch;
+	margin: 0 0 var(--s-5);
+	color: var(--p-inv-ink);
+	font-size: 18px;
+	line-height: 1.6;
+}
+
+.support-cta .support-cta__btn {
+	background: var(--p-inv-action);
+	border-color: var(--p-inv-action);
+	color: var(--p-inv-action-ink);
+}
+
+.support-cta .support-cta__btn:hover {
+	color: var(--p-inv-action-ink);
+}
+
+.support-cta :focus-visible {
+	outline-color: var(--p-inv-ink);
+}
+
+@media (max-width: 639px) {
+	.support-cta {
+		padding: var(--s-6) var(--s-5);
+	}
+
+	.support-cta .support-cta__btn {
+		width: 100%;
+	}
+}
+
 /* ---------- Páginas de conteúdo (apoio, política, 404) ---------- */
 
 .page-narrow {

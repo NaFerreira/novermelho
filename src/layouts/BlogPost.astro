@@ -132,6 +132,32 @@ const jsonLd = isArticle
 				<slot />
 			</div>
 
+			{
+				isArticle && (
+					<aside class="support-cta" data-support-cta aria-labelledby="support-cta-title">
+						<h2 id="support-cta-title">Chegou até aqui? Muito obrigado.</h2>
+						<p>
+							Se você chegou até o fim deste artigo, muito obrigado pela leitura. Considere, se
+							puder, me pagar um cafézinho e apoiar os custos do blog: é opcional, rápido e não
+							muda o seu acesso aos conteúdos.
+						</p>
+						<a class="btn support-cta__btn" href="/seja-membro/">
+							Me pague um cafézinho
+							<svg class="m-arrow" viewBox="0 0 16 16" aria-hidden="true">
+								<path
+									d="M2 8h11M9 3.5 13.5 8 9 12.5"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.7"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+						</a>
+					</aside>
+				)
+			}
+
 			{isArticle && <NewsletterForm source="article" />}
 			{isArticle && <AdSlot position="article" />}
 		</div>

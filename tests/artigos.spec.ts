@@ -80,6 +80,27 @@ test.describe('Artigos', () => {
 		}
 	});
 
+	test('artigo termina com chamada destacada para apoiar o blog', async ({ page }) => {
+		await installGoogleMocks(page);
+		await page.goto('/blog/imposto-10/');
+
+		const cta = page.locator('[data-support-cta]');
+		await expect(cta).toBeVisible();
+		await expect(cta.locator('h2')).toContainText('Muito obrigado');
+		await expect(cta).toContainText('cafézinho');
+		await expect(cta).toContainText('custos do blog');
+		await expect(cta.getByRole('link', { name: 'Me pague um cafézinho' })).toHaveAttribute(
+			'href',
+			'/seja-membro/',
+		);
+
+		const bodyBox = await page.locator('[data-article-body]').boundingBox();
+		const ctaBox = await cta.boundingBox();
+		expect(bodyBox).not.toBeNull();
+		expect(ctaBox).not.toBeNull();
+		expect(ctaBox!.y).toBeGreaterThan(bodyBox!.y + bodyBox!.height - 1);
+	});
+
 	test('links externos no artigo abrem em nova aba com rel seguro e sem âncoras aninhadas', async ({
 		page,
 	}) => {

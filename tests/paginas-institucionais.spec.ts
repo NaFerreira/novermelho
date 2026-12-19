@@ -23,7 +23,7 @@ test.describe('Páginas institucionais', () => {
 		await installGoogleMocks(page);
 		await page.goto('/seja-membro/');
 
-		await expect(page.locator('h1')).toHaveText('Seja membro e me pague um café');
+		await expect(page.locator('h1')).toHaveText('Me pague um cafézinho');
 		const main = page.locator('main');
 		const text = (await main.innerText()).toLowerCase();
 		expect(text).toContain('voluntário');
@@ -50,7 +50,7 @@ test.describe('Páginas institucionais', () => {
 		await installGoogleMocks(page);
 		await page.goto(SERVERS.plain + '/seja-membro/');
 
-		await expect(page.locator('h1')).toHaveText('Seja membro e me pague um café');
+		await expect(page.locator('h1')).toHaveText('Me pague um cafézinho');
 		await expect(page.locator('main')).toContainText('O apoio estará disponível em breve.');
 		await expect(page.locator('a[data-support-button]')).toHaveCount(0);
 		await expect(page.locator('main a[href^="http"]')).toHaveCount(0);

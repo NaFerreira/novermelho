@@ -97,14 +97,14 @@ test.describe('Navegação, links e acessibilidade', () => {
 
 			await toggle.click();
 			await expect(menu).toBeVisible();
-			await menu.getByRole('link', { name: 'Seja membro e me pague um café' }).click();
+			await menu.getByRole('link', { name: 'Me pague um cafézinho' }).click();
 			await expect(page).toHaveURL(/\/seja-membro\/$/);
-			await expect(page.locator('main h1')).toHaveText('Seja membro e me pague um café');
+			await expect(page.locator('main h1')).toHaveText('Me pague um cafézinho');
 		} else {
 			await expect(toggle).toBeHidden();
 			await expect(menu).toBeVisible();
 			await expect(menu.getByRole('link', { name: 'Home' })).toBeVisible();
-			await expect(menu.getByRole('link', { name: 'Seja membro e me pague um café' })).toBeVisible();
+			await expect(menu.getByRole('link', { name: 'Me pague um cafézinho' })).toBeVisible();
 		}
 	});
 
