@@ -1,0 +1,46 @@
+---
+import AdSlot from './AdSlot.astro';
+import CategoryFilter from './CategoryFilter.astro';
+import Pagination from './Pagination.astro';
+import PostCard from './PostCard.astro';
+import { POSTS_PER_PAGE, serializeListingData, type CardData, type CategoryView } from '../lib/posts';
+
+interface Props {
+	pageNumber: number;
+	posts: CardData[];
+	categories: CategoryView[];
+}
+
+const { pageNumber, posts, categories } = Astro.props;
+const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE);
+const pagePosts = posts.slice((pageNumber - 1) * POSTS_PER_PAGE, pageNumber * POSTS_PER_PAGE);
+const listingJson = serializeListingData(posts, categories);
+---
+
+<section class="listing" aria-label="Artigos">
+	<div class="listing-controls">
+		<CategoryFilter categories={categories} />
+	</div>
+
+	<div data-listing-root>
+		<div class="posts-grid" data-posts-grid>
+			{pagePosts.map((post, index) => <PostCard {...post} priority={index < 3} />)}
+		</div>
+
+		<p class="empty-state" data-empty-state hidden={posts.length > 0}>
+			{posts.length === 0 ? 'Nenhum artigo publicado ainda.' : ''}
+		</p>
+
+		<div data-pagination-slot>
+			<Pagination currentPage={pageNumber} totalPages={totalPages} />
+		</div>
+
+		{posts.length > 0 && <AdSlot position="home" />}
+	</div>
+
+	<script type="application/json" id="posts-data" set:html={listingJson} />
+	<script>
+		import { initCategoryFilter } from '../scripts/category-filter';
+		initCategoryFilter();
+	</script>
+</section>

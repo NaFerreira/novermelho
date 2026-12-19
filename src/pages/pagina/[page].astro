@@ -1,0 +1,48 @@
+---
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import PostListing from '../../components/PostListing.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+	POSTS_PER_PAGE,
+	getCategories,
+	getCategoryMap,
+	getPublishedPosts,
+	toCardData,
+} from '../../lib/posts';
+
+export async function getStaticPaths() {
+	const posts = await getPublishedPosts();
+	const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE);
+	return Array.from({ length: Math.max(0, totalPages - 1) }, (_, index) => ({
+		params: { page: String(index + 2) },
+	}));
+}
+
+const pageNumber = Number(Astro.params.page);
+const posts = await getPublishedPosts();
+const categoryMap = await getCategoryMap();
+const cards = posts.map((post) => toCardData(post, categoryMap));
+const categories = (await getCategories()).map((category) => ({
+	id: category.id,
+	nome: category.data.nome,
+}));
+const totalPages = Math.ceil(cards.length / POSTS_PER_PAGE);
+---
+
+<BaseLayout
+	title={`Página ${pageNumber} de ${totalPages} | ${SITE_TITLE}`}
+	description={SITE_DESCRIPTION}
+>
+	<header class="page-header">
+		<div class="wrap">
+			<h1>Artigos do novermelho</h1>
+			<p class="muted">Página {pageNumber} de {totalPages}</p>
+		</div>
+	</header>
+
+	<div class="wrap">
+		<PostListing pageNumber={pageNumber} posts={cards} categories={categories} />
+		<NewsletterForm source="home" />
+	</div>
+</BaseLayout>

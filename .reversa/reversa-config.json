@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "allowLegacyEdits": true,
+  "allowedPaths": [
+    "src/**",
+    "tests/**",
+    "docs/**",
+    "astro.config.mjs",
+    "playwright.config.ts",
+    "package.json",
+    "package-lock.json",
+    ".env.example",
+    ".gitignore",
+    "node_modules/**"
+  ]
+}

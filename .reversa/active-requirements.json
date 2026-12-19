@@ -1,0 +1,10 @@
+{
+  "schema-version": 1,
+  "feature-dir": "_reversa_forward/001-mvp-blog-financas",
+  "feature-id": "001",
+  "short-name": "mvp-blog-financas",
+  "started-at": "2026-12-18T14:09:13Z",
+  "current-stage": "requirements",
+  "stages-completed": [],
+  "paused-features": []
+}

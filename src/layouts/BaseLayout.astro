@@ -1,0 +1,41 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	image?: string | null;
+	type?: 'website' | 'article';
+	noindex?: boolean;
+}
+
+const { title, description, image = null, type = 'website', noindex = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<BaseHead title={title} description={description} image={image} type={type} noindex={noindex} />
+		<slot name="head" />
+	</head>
+	<body>
+		<Header />
+		<main id="top" tabindex="-1">
+			<slot />
+		</main>
+		<Footer />
+		<CookieBanner />
+		<script>
+			import { initAds } from '../scripts/ads';
+			import { initAnalytics } from '../scripts/analytics';
+			import { initConsentUi } from '../scripts/consent';
+
+			initConsentUi();
+			initAnalytics();
+			initAds();
+		</script>
+	</body>
+</html>

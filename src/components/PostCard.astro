@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	slug: string;
+	title: string;
+	description: string;
+	pubDate: Date;
+	categoryName: string;
+	heroImage?: ImageMetadata | null;
+	heroImageAlt?: string | null;
+	/** Primeiros cards da página: imagem sem lazy loading para não atrasar o LCP. */
+	priority?: boolean;
+}
+
+const {
+	slug,
+	title,
+	description,
+	categoryName,
+	heroImage = null,
+	heroImageAlt = null,
+	priority = false,
+} = Astro.props;
+---
+
+<article class="post-card">
+	<a class="post-card__link" href={`/blog/${slug}/`}>
+		<div class="post-card__media">
+			{
+				heroImage ? (
+					<Image
+						src={heroImage}
+						alt={heroImageAlt ?? ''}
+						width={720}
+						height={Math.max(1, Math.round((720 * heroImage.height) / heroImage.width))}
+						loading={priority ? 'eager' : 'lazy'}
+						fetchpriority={priority ? 'high' : undefined}
+					/>
+				) : (
+					<span class="post-card__placeholder">{categoryName}</span>
+				)
+			}
+		</div>
+		<p class="post-card__category">{categoryName}</p>
+		<h2 class="post-card__title">{title}</h2>
+		<p class="post-card__excerpt">{description}</p>
+	</a>
+</article>

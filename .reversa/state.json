@@ -1,0 +1,18 @@
+{
+  "user_name": "Natan",
+  "chat_language": "pt-br",
+  "doc_language": "Português",
+  "project": "novermelho",
+  "output_folder": "_reversa_sdd",
+  "forward_folder": "_reversa_forward",
+  "phase": null,
+  "answer_mode": "chat",
+  "newproject_progress": {
+    "mode": "guiado",
+    "stage": "done",
+    "started_at": "2026-12-18T12:47:21Z",
+    "last_checkpoint_at": "2026-12-18T13:20:00Z",
+    "completed_stages": ["ideator", "researcher", "drafter", "spec-sdd"],
+    "brief": "Criar um blog de finanças."
+  }
+}

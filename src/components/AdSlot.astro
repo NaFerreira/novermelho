@@ -1,0 +1,35 @@
+---
+import { adSlotFor, siteConfig, type AdPosition } from '../config/site';
+
+interface Props {
+	position: AdPosition;
+}
+
+const { position } = Astro.props;
+const slotId = adSlotFor(position);
+const enabled = Boolean(siteConfig.adsense.client && slotId);
+---
+
+{
+	enabled && (
+		<aside
+			class="ad-slot"
+			data-ad-slot
+			data-ad-position={position}
+			aria-label="Publicidade"
+			hidden
+		>
+			<span class="ad-label" aria-hidden="true">Publicidade</span>
+			<div data-ad-container>
+				<ins
+					class="adsbygoogle"
+					style="display:block"
+					data-ad-client={siteConfig.adsense.client}
+					data-ad-slot={slotId}
+					data-ad-format="auto"
+					data-full-width-responsive="false"
+				/>
+			</div>
+		</aside>
+	)
+}

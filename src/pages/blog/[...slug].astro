@@ -1,20 +1,30 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
+import { FALLBACK_CATEGORY, getCategoryId, getCategoryMap } from '../../lib/posts';
 
 export async function getStaticPaths() {
-	const posts = await getCollection('blog');
+	const posts = await getCollection('blog', ({ data }) => data.draft !== true);
 	return posts.map((post) => ({
 		params: { slug: post.id },
-		props: post,
+		props: { post },
 	}));
 }
-type Props = CollectionEntry<'blog'>;
 
-const post = Astro.props;
+const { post } = Astro.props;
 const { Content } = await render(post);
+const categoryMap = await getCategoryMap();
+const categoryName = categoryMap.get(getCategoryId(post)) ?? FALLBACK_CATEGORY;
 ---
 
-<BlogPost {...post.data}>
+<BlogPost
+	title={post.data.title}
+	description={post.data.description}
+	pubDate={post.data.pubDate}
+	updatedDate={post.data.updatedDate}
+	heroImage={post.data.heroImage ?? null}
+	heroImageAlt={post.data.heroImageAlt ?? null}
+	categoryName={categoryName}
+>
 	<Content />
 </BlogPost>

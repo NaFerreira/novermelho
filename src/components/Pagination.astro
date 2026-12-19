@@ -1,0 +1,54 @@
+---
+interface Props {
+	currentPage: number;
+	totalPages: number;
+}
+
+const { currentPage, totalPages } = Astro.props;
+const hrefFor = (page: number) => (page === 1 ? '/' : `/pagina/${page}/`);
+const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
+---
+
+{
+	totalPages > 1 && (
+		<nav class="pagination" aria-label="Paginação" data-pagination>
+			<ul>
+				<li>
+					{currentPage > 1 ? (
+						<a href={hrefFor(currentPage - 1)} data-page-prev rel="prev">
+							Anterior
+						</a>
+					) : (
+						<span aria-disabled="true" data-page-prev>
+							Anterior
+						</span>
+					)}
+				</li>
+				{pages.map((page) => (
+					<li>
+						{page === currentPage ? (
+							<span aria-current="page" data-page-number={page}>
+								{page}
+							</span>
+						) : (
+							<a href={hrefFor(page)} data-page-number={page}>
+								{page}
+							</a>
+						)}
+					</li>
+				))}
+				<li>
+					{currentPage < totalPages ? (
+						<a href={hrefFor(currentPage + 1)} data-page-next rel="next">
+							Próxima
+						</a>
+					) : (
+						<span aria-disabled="true" data-page-next>
+							Próxima
+						</span>
+					)}
+				</li>
+			</ul>
+		</nav>
+	)
+}

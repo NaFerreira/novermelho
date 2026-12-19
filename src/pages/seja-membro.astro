@@ -1,0 +1,52 @@
+---
+import { siteConfig } from '../config/site';
+import { SITE_TITLE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title={`Seja membro e me pague um café | ${SITE_TITLE}`}
+	description="Apoie o novermelho de forma voluntária, sem benefícios de membro e sem cadastro."
+>
+	<section class="page-narrow">
+		<div class="wrap">
+			<h1>Seja membro e me pague um café</h1>
+			<p>
+				O apoio ao novermelho é voluntário. O valor ajuda a manter o site no ar e a publicar
+				novos artigos de finanças pessoais em linguagem simples.
+			</p>
+			<p>
+				Não há benefícios de membro: você continua lendo tudo do mesmo jeito, sem login, sem
+				cadastro e sem pagamento dentro do blog. O pagamento é processado pela plataforma
+				externa, fora do blog; o novermelho não recebe nem guarda dados do seu cartão.
+			</p>
+			{
+				siteConfig.supportUrl ? (
+					<p>
+						<a
+							class="btn btn--primary"
+							data-support-button
+							href={siteConfig.supportUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Apoiar o site
+							<svg class="m-arrow" viewBox="0 0 16 16" aria-hidden="true">
+								<path
+									d="M2 8h11M9 3.5 13.5 8 9 12.5"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.7"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+						</a>
+					</p>
+				) : (
+					<p class="support-notice">O apoio estará disponível em breve.</p>
+				)
+			}
+		</div>
+	</section>
+</BaseLayout>

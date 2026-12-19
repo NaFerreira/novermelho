@@ -1,0 +1,245 @@
+---
+import { siteConfig } from '../config/site';
+import { SITE_TITLE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const LGPD_URL = 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm';
+const ADS_SETTINGS_URL = 'https://www.google.com/settings/ads';
+const ABOUT_ADS_URL = 'https://www.aboutads.info/choices/';
+const GOOGLE_PARTNER_URL = 'https://policies.google.com/technologies/partner-sites';
+
+const { policy } = siteConfig;
+
+function pendingOr(value: string): string {
+	return value.trim().length > 0 ? value.trim() : 'A definir';
+}
+
+function formatDate(value: string): string {
+	const raw = value.trim();
+	if (!raw) return 'A definir';
+	const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+	if (!match) return raw;
+	const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+	return new Intl.DateTimeFormat('pt-BR', {
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric',
+		timeZone: 'UTC',
+	}).format(date);
+}
+
+const controllerName = pendingOr(policy.controllerName);
+const controllerContact = pendingOr(policy.controllerContact);
+const dpoName = pendingOr(policy.dpoName);
+const dpoContact = pendingOr(policy.dpoContact);
+const updatedAt = formatDate(policy.updatedAt);
+const retention = pendingOr(policy.retention);
+---
+
+<BaseLayout
+	title={`Política de Privacidade | ${SITE_TITLE}`}
+	description="Como o novermelho trata dados pessoais, cookies, newsletter, Google Analytics e Google AdSense, conforme a LGPD."
+>
+	<article class="policy">
+		<div class="wrap">
+			<h1>Política de Privacidade</h1>
+			<p class="policy-meta">Última atualização: {updatedAt}</p>
+			<p>
+				Esta Política de Privacidade explica como o blog <strong>novermelho</strong> trata dados
+				pessoais e usa cookies, em conformidade com a Lei Geral de Proteção de Dados Pessoais
+				(LGPD — Lei nº 13.709/2018, disponível em <a
+					href={LGPD_URL}
+					target="_blank"
+					rel="noopener noreferrer">planalto.gov.br</a
+				>).
+			</p>
+
+			<h2>1. Quem é o controlador dos dados</h2>
+			<div class="table-wrap">
+				<table class="policy-table">
+					<tbody>
+						<tr>
+							<th scope="row">Controlador</th>
+							<td>{controllerName}</td>
+						</tr>
+						<tr>
+							<th scope="row">Contato do controlador</th>
+							<td>{controllerContact}</td>
+						</tr>
+						<tr>
+							<th scope="row">Encarregado (DPO)</th>
+							<td>{dpoName}</td>
+						</tr>
+						<tr>
+							<th scope="row">Contato do encarregado</th>
+							<td>{dpoContact}</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p>
+				O encarregado é a pessoa indicada para atuar como canal de comunicação entre você, o
+				controlador e a Autoridade Nacional de Proteção de Dados (ANPD), conforme o art. 41 da
+				LGPD.
+			</p>
+
+			<h2>2. Quais dados coletamos</h2>
+			<ul>
+				<li>
+					<strong>Newsletter:</strong> apenas o seu endereço de <strong>e-mail</strong> e o
+					registro do seu consentimento. Não pedimos nome, telefone nem qualquer outro dado.
+				</li>
+				<li>
+					<strong>Cookies e dados de navegação:</strong> quando você aceita o aviso de cookies,
+					o Google Analytics e o Google AdSense podem coletar dados de uso e navegação, como
+					páginas visitadas, tempo de leitura, tipo de dispositivo e endereço IP.
+				</li>
+				<li>
+					<strong>Pagamentos:</strong> o novermelho não coleta nem armazena dados de cartão ou
+					de pagamento. Eventual apoio é processado inteiramente pela plataforma externa.
+				</li>
+			</ul>
+			<p>
+				Não coletamos dados pessoais sensíveis e não usamos os dados para finalidade diferente
+				da informada nesta política.
+			</p>
+
+			<h2>3. Finalidades e bases legais</h2>
+			<div class="table-wrap">
+				<table class="policy-table">
+					<thead>
+						<tr>
+							<th scope="col">Finalidade</th>
+							<th scope="col">Dados</th>
+							<th scope="col">Base legal</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>Enviar a newsletter e confirmar a inscrição (double opt-in)</td>
+							<td>E-mail e consentimento</td>
+							<td>Consentimento (art. 7º, I, e art. 8º da LGPD)</td>
+						</tr>
+						<tr>
+							<td>Medir audiência e tempo de leitura (Google Analytics 4)</td>
+							<td>Cookies e dados de navegação</td>
+							<td>Consentimento (art. 7º, I, e art. 8º da LGPD)</td>
+						</tr>
+						<tr>
+							<td>Exibir anúncios (Google AdSense)</td>
+							<td>Cookies e dados de navegação</td>
+							<td>Consentimento (art. 7º, I, e art. 8º da LGPD)</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p>
+				A coleta é limitada ao mínimo necessário (art. 6º, III, da LGPD). Você pode recusar ou
+				revogar o consentimento a qualquer momento, sem prejuízo da leitura do blog.
+			</p>
+
+			<h2>4. Com quem compartilhamos</h2>
+			<ul>
+				<li>
+					<strong>Google:</strong> Google Analytics 4 (medição de audiência) e Google AdSense
+					(exibição de anúncios), conforme as configurações de consentimento.
+				</li>
+				<li>
+					<strong>Plataforma externa de newsletter:</strong> recebe apenas o e-mail e o
+					consentimento para conduzir a confirmação por e-mail (double opt-in). Ela é a única
+					fonte da lista de assinantes.
+				</li>
+				<li>
+					<strong>Plataforma externa de apoio:</strong> quando você clica para apoiar o site, é
+					levado ao site de terceiros, que trata os dados do pagamento por conta própria.
+				</li>
+			</ul>
+			<p>Não vendemos nem trocamos dados pessoais.</p>
+
+			<h2>5. Transferência internacional de dados</h2>
+			<p>
+				Os provedores Google e a plataforma de newsletter podem processar dados em servidores
+				localizados fora do Brasil. Essas transferências seguem o art. 33 da LGPD e as
+				salvaguardas contratuais e políticas públicas dos próprios provedores.
+			</p>
+
+			<h2>6. Retenção e prazo de guarda</h2>
+			<p>
+				{retention === 'A definir'
+					? 'O prazo de retenção será definido pelo controlador e publicado aqui antes da ativação das integrações.'
+					: `Período de retenção: ${retention}`}
+			</p>
+
+			<h2>7. Cookies e publicidade</h2>
+			<p>
+				O aviso de cookies aparece no primeiro acesso e não vem com nenhuma opção pré-selecionada.
+				Os botões <strong>Aceitar</strong> e <strong>Recusar</strong> têm o mesmo destaque. O
+				Google Analytics e o Google AdSense só são carregados depois que você clica em <strong
+					>Aceitar</strong
+				>; se você recusar, nada é carregado.
+			</p>
+			<p>
+				Você pode alterar ou revogar a escolha a qualquer momento em <strong
+					>Preferências de cookies</strong
+				>, no rodapé de todas as páginas. Ao trocar a escolha, a página é recarregada para
+				garantir que nenhum script permaneça ativo.
+			</p>
+			<p>
+				Terceiros, incluindo o Google, usam cookies para veicular anúncios com base em visitas
+				anteriores do usuário a este site ou a outros sites. O Google e parceiros podem veicular
+				anúncios com base nessas visitas.
+			</p>
+			<p>
+				Você pode desativar a publicidade personalizada em <a
+					href={ADS_SETTINGS_URL}
+					target="_blank"
+					rel="noopener noreferrer">Configurações de anúncios do Google</a
+				> e em <a href={ABOUT_ADS_URL} target="_blank" rel="noopener noreferrer">aboutads.info</a>.
+				Saiba mais em <a
+					href={GOOGLE_PARTNER_URL}
+					target="_blank"
+					rel="noopener noreferrer">Como o Google usa informações de sites ou apps que usam nossos serviços</a
+				>.
+			</p>
+
+			<h2>8. Direitos do titular</h2>
+			<p>Nos termos do art. 18 da LGPD, você pode solicitar a qualquer momento:</p>
+			<ul>
+				<li>confirmação da existência de tratamento;</li>
+				<li>acesso aos dados;</li>
+				<li>correção de dados incompletos, inexatos ou desatualizados;</li>
+				<li>anonimização, bloqueio ou eliminação de dados desnecessários ou excessivos;</li>
+				<li>portabilidade a outro fornecedor, mediante requisição expressa;</li>
+				<li>eliminação dos dados tratados com base no consentimento;</li>
+				<li>informação sobre compartilhamento de dados;</li>
+				<li>revogação do consentimento.</li>
+			</ul>
+			<p>
+				Para exercer seus direitos, use o contato do controlador ou do encarregado indicado na
+				seção 1 desta política.
+			</p>
+
+			<h2>9. Revogação do consentimento e descadastro</h2>
+			<p>
+				Para revogar o consentimento de cookies, use <strong>Preferências de cookies</strong> no
+				rodapé do site e escolha <strong>Recusar</strong>. Para sair da newsletter, use o link de
+				descadastro presente em todo e-mail enviado pela plataforma externa ou entre em contato
+				pelo canal indicado na seção 1.
+			</p>
+
+			<h2>10. Segurança e incidentes</h2>
+			<p>
+				O site usa HTTPS e mantém as credenciais das integrações apenas em variáveis de ambiente
+				do servidor, sem registro de e-mails em logs. Em caso de incidente de segurança que possa
+				acarretar risco ou dano relevante, o controlador comunicará a ANPD e os titulares
+				afetados, conforme os arts. 46 a 48 da LGPD.
+			</p>
+
+			<h2>11. Alterações desta política</h2>
+			<p>
+				Esta política pode ser atualizada para refletir mudanças no site ou na legislação. A data
+				da última atualização aparece no topo desta página.
+			</p>
+		</div>
+	</article>
+</BaseLayout>

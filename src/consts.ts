@@ -1,5 +1,5 @@
-// Place any global data in this file.
-// You can import this data from anywhere in your site by using the `import` keyword.
+// Dados globais do site. Importe de qualquer lugar com `import { ... } from '../consts'`.
 
-export const SITE_TITLE = 'Astro Blog';
-export const SITE_DESCRIPTION = 'Welcome to my website!';
+export const SITE_TITLE = 'novermelho';
+export const SITE_DESCRIPTION =
+	'Finanças pessoais em português claro: impostos, tarifas, curiosidades e o seu dinheiro explicados sem economês.';

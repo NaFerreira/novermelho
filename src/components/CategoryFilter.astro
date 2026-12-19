@@ -1,0 +1,15 @@
+---
+interface Props {
+	categories: { id: string; nome: string }[];
+}
+
+const { categories } = Astro.props;
+---
+
+<div class="category-filter">
+	<label for="category-filter">Categoria</label>
+	<select id="category-filter" name="categoria" data-category-filter>
+		<option value="">Todas</option>
+		{categories.map((category) => <option value={category.id}>{category.nome}</option>)}
+	</select>
+</div>

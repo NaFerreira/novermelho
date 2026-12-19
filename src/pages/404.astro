@@ -1,0 +1,23 @@
+---
+import { SITE_TITLE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title={`Página não encontrada | ${SITE_TITLE}`}
+	description="A página que você procura não existe ou foi movida."
+	noindex
+>
+	<section class="page-narrow">
+		<div class="wrap">
+			<p class="article-category">Erro 404</p>
+			<h1>Página não encontrada</h1>
+			<p>
+				O endereço pode estar incorreto, ou o artigo não existe mais ou ainda não foi publicado.
+			</p>
+			<p>
+				<a class="btn btn--secondary" href="/">Ir para a home</a>
+			</p>
+		</div>
+	</section>
+</BaseLayout>

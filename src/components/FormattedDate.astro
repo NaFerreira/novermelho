@@ -4,12 +4,12 @@ interface Props {
 }
 
 const { date } = Astro.props;
+const formatted = new Intl.DateTimeFormat('pt-BR', {
+	day: 'numeric',
+	month: 'long',
+	year: 'numeric',
+	timeZone: 'UTC',
+}).format(date);
 ---
 
-<time datetime={date.toISOString()}>
-	{date.toLocaleDateString('en-us', {
-		year: 'numeric',
-		month: 'short',
-		day: 'numeric',
-	})}
-</time>
+<time datetime={date.toISOString()}>{formatted}</time>

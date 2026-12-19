@@ -1,0 +1,70 @@
+{"ts":"2026-12-18T18:25:58Z","action":"T001","status":"failed","files":[],"error":"Politica de edicao bloqueada: .reversa/reversa-config.json ausente; nenhum arquivo do projeto alterado"}
+{"ts":"2026-12-18T18:27:29Z","action":"T001","status":"failed","files":[],"error":"Politica de edicao bloqueada: .reversa/reversa-config.json ausente; nenhum arquivo do projeto alterado"}
+{"ts":"2026-12-18T19:15:27Z","action":"T001","status":"failed","files":[],"error":"Politica de edicao bloqueada: .reversa/reversa-config.json ausente no projeto; arquivo encontrado em C:/Users/Matheus/Documents/Projects/.reversa/reversa-config.json (diretorio pai)"}
+{"ts":"2026-12-18T21:14:56Z","action":"T001","status":"done","files":[".reversa/reversa-config.json"]}
+{"ts":"2026-12-18T21:14:56Z","action":"T002","status":"done","files":["docs/design-brief.md","docs/.taste-skill/history.json"]}
+{"ts":"2026-12-18T21:34:02Z","action":"T003","status":"done","files":["package.json","package-lock.json"]}
+{"ts":"2026-12-18T21:34:02Z","action":"T004","status":"done","files":[]}
+{"ts":"2026-12-18T21:34:02Z","action":"T005","status":"done","files":["src/data/categories.json"]}
+{"ts":"2026-12-18T21:34:02Z","action":"T006","status":"done","files":["src/content/blog/first-post.md","src/content/blog/second-post.md","src/content/blog/third-post.md","src/content/blog/markdown-style-guide.md","src/content/blog/using-mdx.mdx"]}
+{"ts":"2026-12-18T21:34:02Z","action":"T007","status":"done","files":[".env.example"]}
+{"ts":"2026-12-18T21:34:02Z","action":"T008","status":"done","files":["src/config/site.ts"]}
+{"ts":"2026-12-18T21:34:02Z","action":"T009","status":"done","files":["src/content.config.ts"]}
+{"ts":"2026-12-18T21:34:02Z","action":"T010","status":"done","files":["src/consts.ts"]}
+{"ts":"2026-12-18T21:41:48Z","action":"T011","status":"done","files":["playwright.config.ts",".gitignore"]}
+{"ts":"2026-12-18T21:41:48Z","action":"T012","status":"done","files":["tests/helpers.ts"]}
+{"ts":"2026-12-18T21:41:48Z","action":"T013","status":"done","files":["tests/fixtures/"]}
+{"ts":"2026-12-18T21:41:48Z","action":"T014","status":"done","files":["tests/navegacao.spec.ts"]}
+{"ts":"2026-12-18T21:41:48Z","action":"T015","status":"done","files":["tests/listagem-categorias.spec.ts"]}
+{"ts":"2026-12-18T21:41:48Z","action":"T016","status":"done","files":["tests/artigos.spec.ts"]}
+{"ts":"2026-12-18T21:41:48Z","action":"T017","status":"done","files":["tests/consentimento.spec.ts"]}
+{"ts":"2026-12-18T21:41:48Z","action":"T018","status":"done","files":["tests/newsletter.spec.ts"]}
+{"ts":"2026-12-18T21:41:48Z","action":"T019","status":"done","files":["tests/google-analytics.spec.ts"]}
+{"ts":"2026-12-18T21:41:48Z","action":"T020","status":"done","files":["tests/google-adsense.spec.ts"]}
+{"ts":"2026-12-18T21:41:48Z","action":"T021","status":"done","files":["tests/paginas-institucionais.spec.ts"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T022","status":"done","files":["src/components/FormattedDate.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T023","status":"done","files":["src/components/BaseHead.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T024","status":"done","files":["src/components/HeaderLink.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T025","status":"done","files":["src/components/Footer.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T026","status":"done","files":["src/components/Header.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T027","status":"done","files":["src/components/CookieBanner.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T028","status":"done","files":["src/layouts/BaseLayout.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T029","status":"done","files":["src/components/PostCard.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T030","status":"done","files":["src/components/Pagination.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T031","status":"done","files":["src/components/CategoryFilter.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T032","status":"done","files":["src/components/NewsletterForm.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T033","status":"done","files":["src/components/AdSlot.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T034","status":"done","files":["src/styles/global.css","astro.config.mjs","src/assets/fonts/rethink-sans-latin.woff2"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T035","status":"done","files":["src/scripts/category-filter.ts"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T036","status":"done","files":["src/pages/index.astro","src/components/PostListing.astro","src/lib/posts.ts"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T037","status":"done","files":["src/pages/pagina/[page].astro","src/components/PostListing.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T038","status":"done","files":["src/pages/blog/index.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T039","status":"done","files":["src/scripts/consent.ts"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T040","status":"done","files":["src/scripts/newsletter.ts","src/lib/messages.ts"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T041","status":"done","files":["src/layouts/BlogPost.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T042","status":"done","files":["src/pages/blog/[...slug].astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T043","status":"done","files":["src/pages/rss.xml.js"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T044","status":"done","files":["src/pages/seja-membro.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T045","status":"done","files":["src/pages/politica-de-privacidade.astro","src/config/site.ts"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T046","status":"done","files":["src/pages/404.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T047","status":"done","files":["src/pages/politica-de-privacidade.astro"],"note":"campos juridicos parametrizados por PUBLIC_*; textos finais pendentes de revisao juridica (decisao de Natan em T004)"}
+{"ts":"2026-12-18T22:32:33Z","action":"T048","status":"done","files":["src/components/NewsletterForm.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T049","status":"done","files":["src/pages/index.astro","src/components/PostListing.astro","src/pages/pagina/[page].astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T050","status":"done","files":["src/layouts/BaseLayout.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T051","status":"done","files":["src/lib/newsletter.ts"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T052","status":"done","files":["src/pages/api/newsletter.ts"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T053","status":"done","files":["package.json","package-lock.json"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T054","status":"done","files":["astro.config.mjs"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T055","status":"done","files":["astro.config.mjs"],"note":"site mantido em https://example.com conforme decisao de Natan em T004"}
+{"ts":"2026-12-18T22:32:33Z","action":"T056","status":"done","files":["src/scripts/analytics.ts"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T057","status":"done","files":["src/scripts/reading-time.ts"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T058","status":"done","files":["src/layouts/BaseLayout.astro","src/layouts/BlogPost.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T059","status":"done","files":["src/scripts/ads.ts"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T060","status":"done","files":["src/components/AdSlot.astro","src/layouts/BaseLayout.astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T061","status":"done","files":[],"note":"npm run build concluiu sem erros"}
+{"ts":"2026-12-18T22:32:33Z","action":"T062","status":"done","files":["src/styles/global.css","src/scripts/category-filter.ts","src/scripts/ads.ts","src/config/site.ts","src/components/AdSlot.astro","src/layouts/BlogPost.astro","src/pages/blog/[...slug].astro"]}
+{"ts":"2026-12-18T22:32:33Z","action":"T063","status":"done","files":["tests/"],"note":"132 testes Playwright passando (44 cenarios x 3 larguras)"}
+{"ts":"2026-12-18T22:32:33Z","action":"T064","status":"done","files":["docs/audit-report.md"],"note":"auditoria documentada em docs/audit-report.md (16/20; 0 P0, 4 P1, 5 P2, 6 P3)"}
+{"ts":"2026-12-19T00:30:15Z","action":"T065","status":"done","files":["src/components/PostCard.astro","src/components/PostListing.astro","src/components/Header.astro","src/components/NewsletterForm.astro","src/components/AdSlot.astro","src/layouts/BlogPost.astro","src/pages/index.astro","src/pages/politica-de-privacidade.astro","src/pages/api/newsletter.ts","src/scripts/category-filter.ts","src/styles/global.css","astro.config.mjs"],"note":"P1/P2/P3 corrigidos; dominio novermelho.blog.naferreira.com.br; about.astro e 6 placeholders removidos; restam dados juridicos, provedor de newsletter e IDs reais"}
+{"ts":"2026-12-19T00:30:15Z","action":"T066","status":"done","files":["tests/navegacao.spec.ts","tests/artigos.spec.ts","tests/servers/start.mjs"],"note":"npm run build ok; 132 testes Playwright passando (44 cenarios x 3 larguras)"}
+{"ts":"2026-12-19T00:30:15Z","action":"T067","status":"done","files":[],"note":"checklist ok: .env ausente/ignorado, .env.example sem segredos, 0 console.* em src, 0 Lorem/About no build, links externos seguros, canonical/sitemap no dominio novo; data da Politica depende de PUBLIC_POLICY_UPDATED_AT"}
