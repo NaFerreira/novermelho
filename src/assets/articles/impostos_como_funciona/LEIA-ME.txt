@@ -1,0 +1,8 @@
+# Pacote de Publicação — Artigo Impostos no Brasil (Revisado)
+
+Conteúdo incluído:
+- `artigo_impostos_brasil.md`: Artigo completo em Markdown, revisado ponto a ponto, com marcações exatas de onde inserir cada imagem e legendas sugeridas.
+- Pasta `imagens/`: Local reservado para salvar as 3 imagens geradas no chat:
+  1. `01_thumbnail_cupom_fiscal.jpg` (Capa / Thumbnail)
+  2. `02_quem_cobra_esferas.jpg` (Diagrama corrigido: "QUEM COBRA OS IMPOSTOS NO BRASIL")
+  3. `03_onde_impostos_pesam.jpg` (Infográfico de proporção por base de cobrança)
