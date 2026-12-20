@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { installGoogleMocks } from './helpers';
+import { expectNoHorizontalOverflow, installGoogleMocks } from './helpers';
 
 const ORIGIN = 'https://novermelho.blog.naferreira.com.br';
 const AUTHOR = 'Natan Borges Ferreira';
@@ -29,6 +29,10 @@ test.describe('SEO técnico', () => {
 		expect(robots).toContain('index, follow');
 		expect(robots).toContain('max-image-preview:large');
 		await expect(page.locator('meta[name="author"]')).toHaveAttribute('content', AUTHOR);
+		await expect(page.locator('meta[name="google-site-verification"]')).toHaveAttribute(
+			'content',
+			'diWXhjWZzqNv7fvy3TwjTBXo2BK5SGrhPgWL257gMwY',
+		);
 
 		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${ORIGIN}/`);
 		await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website');
@@ -154,7 +158,7 @@ test.describe('SEO técnico', () => {
 		expect(post?.image?.[0]?.url).toBe(ogImage);
 
 		const breadcrumb = blocks.find((block) => block['@type'] === 'BreadcrumbList');
-		expect(breadcrumb?.itemListElement).toHaveLength(2);
+		expect(breadcrumb?.itemListElement).toHaveLength(3);
 		expect(breadcrumb?.itemListElement[0]).toMatchObject({
 			'@type': 'ListItem',
 			position: 1,
@@ -164,6 +168,12 @@ test.describe('SEO técnico', () => {
 		expect(breadcrumb?.itemListElement[1]).toMatchObject({
 			'@type': 'ListItem',
 			position: 2,
+			name: 'Impostos',
+			item: `${ORIGIN}/categoria/impostos/`,
+		});
+		expect(breadcrumb?.itemListElement[2]).toMatchObject({
+			'@type': 'ListItem',
+			position: 3,
 			name: 'Imposto 10: teste de listagem',
 			item: canonical,
 		});
@@ -178,6 +188,73 @@ test.describe('SEO técnico', () => {
 		);
 		await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
 		await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630');
+	});
+
+	test('seoTitle curto vale para title/OG/Twitter; H1 e headline mantêm o título completo; keywords no JSON-LD', async ({
+		page,
+	}) => {
+		await installGoogleMocks(page);
+		await page.goto('/blog/curiosidade-01/');
+
+		const expectedTitle = 'Curiosidade 1: guia de teste | novermelho';
+		expect(expectedTitle.length).toBeLessThanOrEqual(60);
+		await expect(page).toHaveTitle(expectedTitle);
+		await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', expectedTitle);
+		await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', expectedTitle);
+		await expect(page.locator('article h1')).toHaveText('Curiosidade 1: teste de listagem');
+
+		const blocks = await readJsonLd(page);
+		const post = blocks.find((block) => block['@type'] === 'BlogPosting');
+		expect(post?.headline).toBe('Curiosidade 1: teste de listagem');
+		expect(post?.keywords).toBe('curiosidade teste, guia de teste');
+	});
+
+	test('página de categoria: title, description, canonical, H1, breadcrumb, cards, outras editorias e JSON-LD', async ({
+		page,
+	}) => {
+		await installGoogleMocks(page);
+		const response = await page.goto('/categoria/impostos/');
+		expect(response?.status()).toBe(200);
+
+		await expect(page).toHaveTitle('Impostos | novermelho');
+		await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+			'content',
+			'Artigos de Impostos do novermelho: finanças pessoais em português claro, sem economês.',
+		);
+		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+			'href',
+			`${ORIGIN}/categoria/impostos/`,
+		);
+		await expect(page.locator('h1')).toHaveText('Impostos');
+
+		const breadcrumb = page.locator('nav[aria-label="Trilha de navegação"]');
+		await expect(breadcrumb.locator('a[href="/"]')).toHaveText('Home');
+		await expect(breadcrumb).toContainText('Impostos');
+
+		const cards = page.locator('[data-posts-grid] article.post-card');
+		expect(await cards.count()).toBeGreaterThan(0);
+		const hrefs = await cards.locator('a').evaluateAll((links) =>
+			links.map((link) => link.getAttribute('href') ?? ''),
+		);
+		for (const href of hrefs) {
+			expect(href).toMatch(/^\/blog\/imposto-\d+\/$/);
+		}
+
+		await expect(page.locator('.category-links a[href="/categoria/curiosidades/"]')).toBeVisible();
+
+		await expectNoHorizontalOverflow(page);
+
+		const blocks = await readJsonLd(page);
+		const collection = blocks.find((block) => block['@type'] === 'CollectionPage');
+		expect(collection?.url).toBe(`${ORIGIN}/categoria/impostos/`);
+		expect(collection?.inLanguage).toBe('pt-BR');
+		const breadcrumbLd = blocks.find((block) => block['@type'] === 'BreadcrumbList');
+		expect(breadcrumbLd?.itemListElement).toHaveLength(2);
+		expect(breadcrumbLd?.itemListElement[1]).toMatchObject({
+			position: 2,
+			name: 'Impostos',
+			item: `${ORIGIN}/categoria/impostos/`,
+		});
 	});
 
 	test('sobre: página indexável com AboutPage/Person e contato', async ({ page }) => {
@@ -230,6 +307,11 @@ test.describe('SEO técnico', () => {
 		expect(sitemapXml).toContain(`<loc>${ORIGIN}/blog/imposto-10/</loc>`);
 		expect(sitemapXml).toContain(`<loc>${ORIGIN}/sobre/</loc>`);
 		expect(sitemapXml).toContain(`<loc>${ORIGIN}/politica-de-privacidade/</loc>`);
+		expect(sitemapXml).toContain(`<loc>${ORIGIN}/categoria/impostos/</loc>`);
+		const articleEntry =
+			sitemapXml.match(/<url>[\s\S]*?<loc>[^<]*\/blog\/imposto-10\/<\/loc>[\s\S]*?<\/url>/)?.[0] ??
+			'';
+		expect(articleEntry).toContain('<lastmod>2026-03-10T00:00:00.000Z</lastmod>');
 		expect(sitemapXml).not.toContain('imposto-rascunho');
 		expect(sitemapXml).not.toContain('/404');
 

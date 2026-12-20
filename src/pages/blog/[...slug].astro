@@ -1,7 +1,14 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
-import { FALLBACK_CATEGORY, getCategoryId, getCategoryMap } from '../../lib/posts';
+import {
+	FALLBACK_CATEGORY,
+	getCategoryId,
+	getCategoryMap,
+	getPublishedPosts,
+	getRelatedPosts,
+	toCardData,
+} from '../../lib/posts';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('blog', ({ data }) => data.draft !== true);
@@ -14,17 +21,26 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const categoryMap = await getCategoryMap();
-const categoryName = categoryMap.get(getCategoryId(post)) ?? FALLBACK_CATEGORY;
+const categoryId = getCategoryId(post);
+const categoryName = categoryMap.get(categoryId) ?? FALLBACK_CATEGORY;
+const relatedPosts = getRelatedPosts(post, await getPublishedPosts()).map((related) =>
+	toCardData(related, categoryMap),
+);
 ---
 
 <BlogPost
 	title={post.data.title}
+	seoTitle={post.data.seoTitle ?? null}
 	description={post.data.description}
+	keywords={post.data.keywords ?? null}
 	pubDate={post.data.pubDate}
 	updatedDate={post.data.updatedDate}
 	heroImage={post.data.heroImage ?? null}
 	heroImageAlt={post.data.heroImageAlt ?? null}
+	categoryId={categoryId}
 	categoryName={categoryName}
+	relatedPosts={relatedPosts}
+
 >
 	<Content />
 </BlogPost>

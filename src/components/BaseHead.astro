@@ -2,6 +2,7 @@
 // Importa o CSS global aqui para que todas as páginas o recebam via BaseHead.
 import '../styles/global.css';
 import { Font } from 'astro:assets';
+import { siteConfig } from '../config/site';
 import {
 	SITE_AUTHOR,
 	SITE_AUTHOR_PATH,
@@ -51,6 +52,8 @@ const resolvedImageAlt =
 const resolvedImageWidth = image && imageWidth ? imageWidth : 1200;
 const resolvedImageHeight = image && imageHeight ? imageHeight : 630;
 const globalLd = globalGraphLd(origin);
+const adsenseClient = siteConfig.adsense.client;
+const googleSiteVerification = 'diWXhjWZzqNv7fvy3TwjTBXo2BK5SGrhPgWL257gMwY';
 ---
 
 <meta charset="utf-8" />
@@ -69,6 +72,21 @@ const globalLd = globalGraphLd(origin);
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={rssURL} />
 <meta name="generator" content={Astro.generator} />
+<meta name="google-site-verification" content={googleSiteVerification} />
+{
+	adsenseClient && (
+		<meta name="google-adsense-account" content={adsenseClient} />
+	)
+}
+{
+	adsenseClient && !noindex && (
+		<script
+			is:inline
+			async
+			src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adsenseClient)}`}
+			crossorigin="anonymous"></script>
+	)
+}
 
 <Font cssVariable="--font-rethink" preload />
 

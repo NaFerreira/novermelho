@@ -2,7 +2,10 @@
  * Configuração do site validada uma única vez.
  * Toda integração externa fica DESATIVADA por padrão: um valor vazio ou fora do
  * formato esperado vira `null`/`false` e o respectivo script não é carregado.
+ * Exceção: o cliente do Google AdSense tem um valor padrão (SITE_ADSENSE_CLIENT)
+ * e o script é carregado em todas as páginas indexáveis.
  */
+import { SITE_ADSENSE_CLIENT } from '../consts';
 
 export type AdPosition = 'home' | 'article';
 
@@ -10,7 +13,6 @@ export interface AdsenseConfig {
 	client: string | null;
 	slotHome: string | null;
 	slotArticle: string | null;
-	enabled: boolean;
 }
 
 export interface PolicyConfig {
@@ -73,7 +75,11 @@ const gtmIdRaw = text(import.meta.env.PUBLIC_GTM_ID);
 const gtmId = isValidGtmId(gtmIdRaw) ? gtmIdRaw : null;
 
 const adsenseClientRaw = text(import.meta.env.PUBLIC_ADSENSE_CLIENT);
-const adsenseClient = isValidAdsenseClient(adsenseClientRaw) ? adsenseClientRaw : null;
+const adsenseClient = adsenseClientRaw
+	? isValidAdsenseClient(adsenseClientRaw)
+		? adsenseClientRaw
+		: null
+	: SITE_ADSENSE_CLIENT;
 const slotHomeRaw = text(import.meta.env.PUBLIC_ADSENSE_SLOT_HOME);
 const slotHome = isValidAdsenseSlot(slotHomeRaw) ? slotHomeRaw : null;
 const slotArticleRaw = text(import.meta.env.PUBLIC_ADSENSE_SLOT_ARTICLE);
@@ -83,7 +89,6 @@ const adsense: AdsenseConfig = {
 	client: adsenseClient,
 	slotHome,
 	slotArticle,
-	enabled: Boolean(adsenseClient && (slotHome || slotArticle)),
 };
 
 export const siteConfig: SiteConfig = {

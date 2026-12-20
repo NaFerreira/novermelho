@@ -7,12 +7,16 @@ import {
 	storeConsent,
 } from './helpers';
 
+function analyticsRequests(requests: string[]): string[] {
+	return requests.filter((url) => /googletagmanager|google-analytics/.test(url));
+}
+
 test.describe('Google Analytics 4', () => {
-	test('sem consentimento não carrega gtag nem faz requisição ao Google', async ({ page }) => {
+	test('sem consentimento não carrega gtag nem faz requisição ao Analytics', async ({ page }) => {
 		const mocks = await installGoogleMocks(page);
 		await page.goto('/blog/imposto-10/');
 
-		expect(mocks.requests).toEqual([]);
+		expect(analyticsRequests(mocks.requests)).toEqual([]);
 		await expect(
 			page.locator('script[src*="googletagmanager"], script[src*="google-analytics"]'),
 		).toHaveCount(0);
@@ -124,7 +128,7 @@ test.describe('Google Analytics 4', () => {
 		await page.clock.install({ time: new Date('2026-12-18T12:00:00Z') });
 
 		await page.goto(SERVERS.gtm + '/');
-		expect(mocks.requests).toEqual([]);
+		expect(analyticsRequests(mocks.requests)).toEqual([]);
 		await expect(page.locator('script[src*="googletagmanager.com/gtm.js"]')).toHaveCount(0);
 
 		await page.getByRole('button', { name: 'Aceitar' }).click();
@@ -178,7 +182,7 @@ test.describe('Google Analytics 4', () => {
 		await expect(page.locator('[data-cookie-banner]')).toBeHidden();
 		await page.waitForLoadState('load');
 
-		expect(mocks.requests).toEqual([]);
+		expect(analyticsRequests(mocks.requests)).toEqual([]);
 		await expect(page.locator('script[src*="googletagmanager"]')).toHaveCount(0);
 		const layer = await page.evaluate(
 			() => (window as unknown as { dataLayer?: unknown[] }).dataLayer ?? [],
@@ -196,8 +200,8 @@ test.describe('Google Analytics 4', () => {
 		await storeConsent(page, 'accepted');
 		await page.goto('/blog/imposto-10/');
 
-		await expect(page.locator('article h1')).toHaveText('Imposto 10: teste de listagem');
-		await expect(page.locator('article')).toContainText('Conteudo de teste do artigo');
+		await expect(page.locator('article[data-article] h1')).toHaveText('Imposto 10: teste de listagem');
+		await expect(page.locator('article[data-article]')).toContainText('Conteudo de teste do artigo');
 		expect(pageErrors).toEqual([]);
 	});
 });

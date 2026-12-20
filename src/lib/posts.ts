@@ -59,6 +59,15 @@ export function getCategoryId(post: BlogEntry): string {
 	return '';
 }
 
+/** Outros artigos publicados: primeiro os da mesma categoria, depois os mais recentes. */
+export function getRelatedPosts(current: BlogEntry, allPosts: BlogEntry[], limit = 3): BlogEntry[] {
+	const currentCategory = getCategoryId(current);
+	const others = allPosts.filter((post) => post.id !== current.id);
+	const sameCategory = others.filter((post) => getCategoryId(post) === currentCategory);
+	const remaining = others.filter((post) => getCategoryId(post) !== currentCategory);
+	return [...sameCategory, ...remaining].slice(0, limit);
+}
+
 export function toCardData(post: BlogEntry, categoryMap: Map<string, string>): CardData {
 	const categoryId = getCategoryId(post);
 	const categoryName = categoryMap.get(categoryId) ?? FALLBACK_CATEGORY;

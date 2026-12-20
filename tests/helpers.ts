@@ -13,7 +13,7 @@ export const CONSENT_KEY = 'novermelho:cookie-consent';
 
 export const TEST_IDS = {
 	ga: 'G-TEST123456',
-	adsenseClient: 'ca-pub-1234567890123456',
+	adsenseClient: 'ca-pub-7389204852523305',
 	slotHome: '1111111111',
 	slotArticle: '2222222222',
 	supportUrl: 'https://apoio.example/novermelho',

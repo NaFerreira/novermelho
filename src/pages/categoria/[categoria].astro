@@ -1,0 +1,101 @@
+---
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import PostCard from '../../components/PostCard.astro';
+import { SITE_TITLE } from '../../consts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+	getCategories,
+	getCategoryId,
+	getCategoryMap,
+	getPublishedPosts,
+	toCardData,
+} from '../../lib/posts';
+import { breadcrumbLd, collectionPageLd, siteOrigin } from '../../lib/seo';
+
+export async function getStaticPaths() {
+	const categories = await getCategories();
+	const usedCategories = new Set((await getPublishedPosts()).map(getCategoryId));
+	return categories
+		.filter((category) => usedCategories.has(category.id))
+		.map((category) => ({
+			params: { categoria: category.id },
+			props: { category: { id: category.id, nome: category.data.nome } },
+		}));
+}
+
+interface Props {
+	category: { id: string; nome: string };
+}
+
+const { category } = Astro.props;
+const allCategories = (await getCategories()).map((item) => ({
+	id: item.id,
+	nome: item.data.nome,
+}));
+const publishedPosts = await getPublishedPosts();
+const usedCategories = new Set(publishedPosts.map(getCategoryId));
+const otherCategories = allCategories.filter(
+	(item) => item.id !== category.id && usedCategories.has(item.id),
+);
+const categoryMap = await getCategoryMap();
+const posts = publishedPosts.filter((post) => getCategoryId(post) === category.id);
+const cards = posts.map((post) => toCardData(post, categoryMap));
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const origin = siteOrigin(Astro.site, new URL(Astro.url.origin));
+const canonicalURL = new URL(Astro.url.pathname, site).toString();
+const description = `Artigos de ${category.nome} do novermelho: finanças pessoais em português claro, sem economês.`;
+const jsonLd = [
+	collectionPageLd({
+		origin,
+		url: canonicalURL,
+		name: `Artigos de ${category.nome}`,
+		description,
+	}),
+	breadcrumbLd([
+		{ name: 'Home', url: `${origin}/` },
+		{ name: category.nome, url: canonicalURL },
+	]),
+];
+---
+
+<BaseLayout title={`${category.nome} | ${SITE_TITLE}`} description={description} jsonLd={jsonLd}>
+	<header class="page-header">
+		<div class="wrap">
+			<Breadcrumb items={[{ name: 'Home', href: '/' }, { name: category.nome }]} />
+			<h1>{category.nome}</h1>
+			<p class="muted">Artigos de {category.nome} em português claro.</p>
+		</div>
+	</header>
+
+	<div class="wrap">
+		<section class="category-archive" aria-label={`Artigos de ${category.nome}`}>
+			{
+				cards.length > 0 ? (
+					<div class="posts-grid" data-posts-grid>
+						{cards.map((card, index) => (
+							<PostCard {...card} priority={index < 3} />
+						))}
+					</div>
+				) : (
+					<p class="empty-state">Nenhum artigo nesta categoria.</p>
+				)
+			}
+		</section>
+
+		{
+			otherCategories.length > 0 && (
+				<nav class="category-links" aria-label="Outras editorias">
+					<h2 class="category-links__title">Outras editorias</h2>
+					<ul>
+						{otherCategories.map((item) => (
+							<li>
+								<a href={`/categoria/${item.id}/`}>{item.nome}</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+			)
+		}
+	</div>
+</BaseLayout>

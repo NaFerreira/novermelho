@@ -1,43 +1,59 @@
 import { test, expect } from '@playwright/test';
 import {
 	SERVERS,
+	TEST_IDS,
 	expectNoHorizontalOverflow,
 	installGoogleMocks,
-	storeConsent,
 } from './helpers';
 
+const ADSENSE_SCRIPT = `script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"][src*="client=${TEST_IDS.adsenseClient}"]`;
+
 test.describe('Google AdSense', () => {
-	test('sem consentimento: nenhum anúncio visível e nenhuma requisição', async ({ page }) => {
+	test('script, meta tag e ads.txt carregam na visita sem depender de consentimento', async ({
+		page,
+		request,
+	}) => {
 		const mocks = await installGoogleMocks(page);
 		await page.goto('/');
 
-		await expect(page.locator('[data-ad-slot]:visible')).toHaveCount(0);
-		await expect(page.locator('ins.adsbygoogle:visible')).toHaveCount(0);
-		await expect(page.locator('script[src*="adsbygoogle"]')).toHaveCount(0);
-		expect(mocks.requests).toEqual([]);
+		await expect(page.locator(ADSENSE_SCRIPT)).toHaveCount(1);
+		await expect(page.locator('meta[name="google-adsense-account"]')).toHaveAttribute(
+			'content',
+			TEST_IDS.adsenseClient,
+		);
+		expect(mocks.requests.some((url) => url.includes('adsbygoogle.js'))).toBe(true);
+
+		const adsTxt = await request.get('/ads.txt');
+		expect(adsTxt.status()).toBe(200);
+		expect((await adsTxt.text()).trim()).toBe(
+			'google.com, pub-7389204852523305, DIRECT, f08c47fec0942fa0',
+		);
 	});
 
-	test('home com aceite: script, rótulo Publicidade, abaixo da paginação, slot e altura reservada', async ({
+	test('artigo carrega o script do AdSense mesmo sem aceite', async ({ page }) => {
+		await installGoogleMocks(page);
+		await page.goto('/blog/imposto-10/');
+
+		await expect(page.locator(ADSENSE_SCRIPT)).toHaveCount(1);
+		await expect(page.locator('meta[name="google-adsense-account"]')).toHaveAttribute(
+			'content',
+			TEST_IDS.adsenseClient,
+		);
+	});
+
+	test('home: rótulo Publicidade, abaixo da paginação, slot e altura reservada', async ({
 		page,
 	}, testInfo) => {
-		const mocks = await installGoogleMocks(page);
-		await storeConsent(page, 'accepted');
+		await installGoogleMocks(page);
 		await page.goto('/');
 
 		const slot = page.locator('[data-ad-slot][data-ad-position="home"]');
 		await expect(slot).toBeVisible();
 		await expect(slot.locator('.ad-label')).toHaveText('Publicidade');
 
-		await expect(
-			page.locator(
-				'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"][src*="ca-pub-1234567890123456"]',
-			),
-		).toHaveCount(1);
-		expect(mocks.requests.some((url) => url.includes('adsbygoogle.js'))).toBe(true);
-
 		const ins = slot.locator('ins.adsbygoogle');
-		await expect(ins).toHaveAttribute('data-ad-client', 'ca-pub-1234567890123456');
-		await expect(ins).toHaveAttribute('data-ad-slot', '1111111111');
+		await expect(ins).toHaveAttribute('data-ad-client', TEST_IDS.adsenseClient);
+		await expect(ins).toHaveAttribute('data-ad-slot', TEST_IDS.slotHome);
 		await expect(ins).toHaveAttribute('data-ad-status', 'filled');
 
 		const pagination = page.locator('[data-pagination]');
@@ -56,16 +72,15 @@ test.describe('Google AdSense', () => {
 		await expectNoHorizontalOverflow(page);
 	});
 
-	test('artigo com aceite: anúncio abaixo do conteúdo com o slot do artigo', async ({ page }) => {
+	test('artigo: anúncio abaixo do conteúdo com o slot do artigo', async ({ page }) => {
 		await installGoogleMocks(page);
-		await storeConsent(page, 'accepted');
 		await page.goto('/blog/imposto-10/');
 
 		const slot = page.locator('[data-ad-slot][data-ad-position="article"]');
 		await expect(slot).toBeVisible();
 		await expect(slot.locator('.ad-label')).toHaveText('Publicidade');
 		const ins = slot.locator('ins.adsbygoogle');
-		await expect(ins).toHaveAttribute('data-ad-slot', '2222222222');
+		await expect(ins).toHaveAttribute('data-ad-slot', TEST_IDS.slotArticle);
 		await expect(ins).toHaveAttribute('data-ad-status', 'filled');
 
 		const contentBottom = await page
@@ -81,7 +96,6 @@ test.describe('Google AdSense', () => {
 
 	test('anúncio não preenchido (unfilled): bloco e rótulo recolhidos', async ({ page }) => {
 		await installGoogleMocks(page, { adStatus: 'unfilled' });
-		await storeConsent(page, 'accepted');
 		await page.goto('/');
 
 		const slot = page.locator('[data-ad-slot][data-ad-position="home"]');
@@ -89,14 +103,14 @@ test.describe('Google AdSense', () => {
 		await expect(slot).toBeHidden();
 	});
 
-	test('páginas vedadas: 404, apoio, política, categoria vazia e home vazia sem anúncio', async ({
+	test('páginas vedadas: 404 sem script; apoio, política, categoria vazia e home vazia sem anúncio', async ({
 		page,
 	}) => {
 		await installGoogleMocks(page);
-		await storeConsent(page, 'accepted');
 
 		await page.goto('/blog/imposto-rascunho/');
 		await expect(page.locator('[data-ad-slot]:visible')).toHaveCount(0);
+		await expect(page.locator('script[src*="adsbygoogle.js"]')).toHaveCount(0);
 
 		await page.goto('/seja-membro/');
 		await expect(page.locator('[data-ad-slot], ins.adsbygoogle')).toHaveCount(0);
@@ -118,13 +132,12 @@ test.describe('Google AdSense', () => {
 		await page.route(/googletagmanager\.com|google-analytics\.com|googlesyndication\.com/, (route) =>
 			route.abort('failed'),
 		);
-		await storeConsent(page, 'accepted');
 		await page.goto('/blog/imposto-10/');
 
 		const slot = page.locator('[data-ad-slot][data-ad-position="article"]');
 		await expect(slot).toHaveAttribute('data-ad-collapsed', 'true');
 		await expect(slot).toBeHidden();
-		await expect(page.locator('article h1')).toHaveText('Imposto 10: teste de listagem');
-		await expect(page.locator('article')).toContainText('Conteudo de teste do artigo');
+		await expect(page.locator('article[data-article] h1')).toHaveText('Imposto 10: teste de listagem');
+		await expect(page.locator('article[data-article]')).toContainText('Conteudo de teste do artigo');
 	});
 });

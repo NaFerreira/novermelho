@@ -20,7 +20,9 @@ const blog = defineCollection({
 		z
 			.object({
 				title: z.string().min(1),
+				seoTitle: z.string().min(1).max(60).optional(),
 				description: z.string().min(1),
+				keywords: z.array(z.string().min(1)).optional(),
 				pubDate: z.coerce.date(),
 				updatedDate: z.coerce.date().optional(),
 				heroImage: z.optional(image()),

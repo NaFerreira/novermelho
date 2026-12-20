@@ -72,7 +72,7 @@ export function initConsentUi(): void {
 			if (choice !== 'accepted' && choice !== 'rejected') return;
 			if (choice === 'rejected') disableAnalytics();
 			saveConsent(choice);
-			// Recarregar garante que, ao recusar ou trocar a escolha, nenhum script do Google permaneça ativo.
+			// Recarregar garante que, ao recusar ou trocar a escolha, o Google Analytics não permaneça ativo.
 			window.location.reload();
 		});
 	});

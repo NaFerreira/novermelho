@@ -10,24 +10,49 @@ test.describe('Artigos', () => {
 		expect(response?.status()).toBe(200);
 
 		await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-		await expect(page.locator('article h1')).toHaveText('Imposto 10: teste de listagem');
-		await expect(page.locator('article [data-article-category]')).toHaveText('Impostos');
+		await expect(page.locator('article[data-article] h1')).toHaveText('Imposto 10: teste de listagem');
+		await expect(page.locator('article[data-article] [data-article-category]')).toHaveText('Impostos');
 
-		const time = page.locator('article time').first();
+		const time = page.locator('article[data-article] time').first();
 		await expect(time).toHaveAttribute('datetime', /2026-03-10/);
 		await expect(time).toContainText(/10 de março de 2026/i);
 
-		const cover = page.locator('article img').first();
+		const cover = page.locator('article[data-article] img').first();
 		await expect(cover).toBeVisible();
 		await expect(cover).toHaveAttribute('alt', 'Grafico simples de despesas');
 
-		await expect(page.locator('article')).toContainText('Conteudo de teste do artigo');
-		await expect(page.locator('article')).toContainText('Subtitulo de teste');
+		await expect(page.locator('article[data-article]')).toContainText('Conteudo de teste do artigo');
+		await expect(page.locator('article[data-article]')).toContainText('Subtitulo de teste');
 
-		const back = page.locator('article a[data-back-home]');
-		await expect(back).toBeVisible();
-		await expect(back).toHaveAttribute('href', '/');
-		await expect(back).toContainText('Voltar para a home');
+		const breadcrumb = page.locator('article[data-article] header nav[aria-label="Trilha de navegação"]');
+		await expect(breadcrumb).toBeVisible();
+		await expect(breadcrumb.locator('a[href="/"]')).toHaveText('Home');
+		await expect(breadcrumb.locator('a[href="/categoria/impostos/"]')).toHaveText('Impostos');
+		await expect(breadcrumb).toContainText('Imposto 10: teste de listagem');
+	});
+
+	test('artigo mostra até 3 links internos em Leia também, sem repetir o próprio artigo', async ({
+		page,
+		request,
+	}) => {
+		await installGoogleMocks(page);
+		await page.goto('/blog/imposto-10/');
+
+		const related = page.locator('[data-related-posts]');
+		await expect(related).toBeVisible();
+		await expect(related.locator('#related-posts-title')).toHaveText('Leia também');
+		const cards = related.locator('article.post-card');
+		await expect(cards).toHaveCount(3);
+		await expect(related.locator('a[href="/blog/imposto-10/"]')).toHaveCount(0);
+
+		const hrefs = await cards.locator('a').evaluateAll((links) =>
+			links.map((link) => link.getAttribute('href') ?? ''),
+		);
+		for (const href of hrefs) {
+			expect(href).toMatch(/^\/blog\/[a-z0-9-]+\/$/);
+			const response = await request.get(href);
+			expect(response.status(), `link relacionado ${href}`).toBe(200);
+		}
 	});
 
 	test('metadados: title com o título do artigo, description, canonical, og e twitter', async ({
@@ -59,11 +84,11 @@ test.describe('Artigos', () => {
 		await installGoogleMocks(page);
 		await page.goto('/blog/curiosidade-01/');
 
-		await expect(page.locator('article h1')).toHaveText('Curiosidade 1: teste de listagem');
-		await expect(page.locator('article [data-article-category]')).toHaveText('Curiosidades');
-		await expect(page.locator('article time').first()).toContainText(/1 de fevereiro de 2026/i);
-		await expect(page.locator('article img')).toHaveCount(0);
-		await expect(page.locator('article')).toContainText('Conteudo de teste do artigo');
+		await expect(page.locator('article[data-article] h1')).toHaveText('Curiosidade 1: teste de listagem');
+		await expect(page.locator('article[data-article] [data-article-category]')).toHaveText('Curiosidades');
+		await expect(page.locator('article[data-article] time').first()).toContainText(/1 de fevereiro de 2026/i);
+		await expect(page.locator('article[data-article] img')).toHaveCount(0);
+		await expect(page.locator('article[data-article]')).toContainText('Conteudo de teste do artigo');
 	});
 
 	test('rascunho e artigo inexistente retornam 404 com link para a home e sem anúncio', async ({
@@ -107,13 +132,13 @@ test.describe('Artigos', () => {
 		await installGoogleMocks(page);
 		await page.goto('/blog/imposto-10/');
 
-		const link = page.locator('article a[href="https://example.org/artigo"]');
+		const link = page.locator('article[data-article] a[href="https://example.org/artigo"]');
 		await expect(link).toHaveCount(1);
 		await expect(link).toHaveAttribute('target', '_blank');
 		const rel = (await link.getAttribute('rel')) ?? '';
 		expect(rel).toContain('noopener');
 		expect(rel).toContain('noreferrer');
-		await expect(page.locator('article a a')).toHaveCount(0);
+		await expect(page.locator('article[data-article] a a')).toHaveCount(0);
 	});
 
 	test('RSS lista apenas os artigos publicados', async ({ request }) => {

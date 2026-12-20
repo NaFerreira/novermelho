@@ -1,5 +1,4 @@
 import { siteConfig } from '../config/site';
-import { readConsent } from './consent';
 
 interface AdsByGoogle extends Array<unknown> {
 	push?: (...args: unknown[]) => unknown;
@@ -44,29 +43,38 @@ function pushSlot(slot: HTMLElement): void {
 }
 
 /**
- * O script do AdSense só é inserido com consentimento aceito e configuração
- * completa. Os blocos ficam ocultos até o consentimento e são recolhidos se o
- * script falhar ou o anúncio vier vazio (`data-ad-status="unfilled"`).
+ * O script do AdSense é carregado diretamente no <head> (BaseHead.astro), sem
+ * depender de consentimento. Este módulo exibe os blocos manuais configurados
+ * quando o script estiver disponível, faz o `push` de cada um e recolhe o bloco
+ * se o anúncio vier vazio (`data-ad-status="unfilled"`) ou o script falhar.
  */
 export function initAds(): void {
 	const slots = Array.from(document.querySelectorAll<HTMLElement>('[data-ad-slot]'));
 	if (slots.length === 0) return;
-	if (!siteConfig.adsense.client || !siteConfig.adsense.enabled) return;
-	if (readConsent()?.choice !== 'accepted') return;
+	if (!siteConfig.adsense.client) return;
 
-	for (const slot of slots) slot.removeAttribute('hidden');
+	const revealAndPush = () => {
+		for (const slot of slots) {
+			slot.removeAttribute('hidden');
+			pushSlot(slot);
+		}
+	};
 
-	const loader = document.createElement('script');
-	loader.async = true;
-	loader.crossOrigin = 'anonymous';
-	loader.dataset.adsenseLoader = 'true';
-	loader.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(
-		siteConfig.adsense.client,
-	)}`;
+	if (window.adsbygoogle) {
+		revealAndPush();
+		return;
+	}
 
+	const loader = document.querySelector<HTMLScriptElement>(
+		'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]',
+	);
+	if (!loader) {
+		slots.forEach(collapse);
+		return;
+	}
+
+	loader.addEventListener('load', revealAndPush, { once: true });
 	loader.addEventListener('error', () => slots.forEach(collapse), { once: true });
-	loader.addEventListener('load', () => slots.forEach(pushSlot), { once: true });
-	document.head.appendChild(loader);
 
 	// Se o script não carregar (bloqueador, rede lenta), recolhe para não deixar buraco no layout.
 	window.setTimeout(() => {

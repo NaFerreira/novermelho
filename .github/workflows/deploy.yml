@@ -36,11 +36,13 @@ jobs:
           # IDs e dados públicos da Política de Privacidade (não são segredos).
           # O GTM só é carregado no navegador depois do aceite de cookies.
           PUBLIC_GTM_ID: GTM-N93266TF
+          # AdSense: script global no <head> (carrega ao visitar o site, sem esperar aceite).
+          PUBLIC_ADSENSE_CLIENT: ca-pub-7389204852523305
           PUBLIC_CONTROLLER_NAME: Natan Borges Ferreira
           PUBLIC_CONTROLLER_CONTACT: naferreira.dev@gmail.com
           PUBLIC_DPO_NAME: Natan Borges Ferreira
           PUBLIC_DPO_CONTACT: naferreira.dev@gmail.com
-          PUBLIC_POLICY_UPDATED_AT: "2026-12-18"
+          PUBLIC_POLICY_UPDATED_AT: "2026-12-19"
           PUBLIC_POLICY_RETENTION: "Cookies e dados do Google Analytics: até 2 meses (prazo configurado no GA4); cookies do Google AdSense: enquanto o cookie estiver válido; newsletter: enquanto a inscrição estiver ativa, com exclusão do e-mail após o descadastro; escolha de cookies: fica no seu navegador até você revogar ou limpar os dados do site."
 
       - name: Enviar artefato do GitHub Pages

@@ -71,6 +71,7 @@ export function blogPostingLd(input: {
 	datePublished: string;
 	dateModified: string;
 	categoryName?: string | null;
+	keywords?: string[] | null;
 	imageUrl: string;
 	imageWidth?: number | null;
 	imageHeight?: number | null;
@@ -101,7 +102,26 @@ export function blogPostingLd(input: {
 		isPartOf: { '@id': `${input.origin}/#website` },
 	};
 	if (input.categoryName) post.articleSection = input.categoryName;
+	if (input.keywords && input.keywords.length > 0) post.keywords = input.keywords.join(', ');
 	return post;
+}
+
+export function collectionPageLd(input: {
+	origin: string;
+	url: string;
+	name: string;
+	description: string;
+}): JsonLd {
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'CollectionPage',
+		'@id': `${input.url}#collection`,
+		url: input.url,
+		name: input.name,
+		description: input.description,
+		inLanguage: 'pt-BR',
+		isPartOf: { '@id': `${input.origin}/#website` },
+	};
 }
 
 export function breadcrumbLd(items: Array<{ name: string; url: string }>): JsonLd {

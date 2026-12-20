@@ -1,6 +1,15 @@
 ---
 title: "Combustíveis mais caros em meio à guerra: o que o governo federal tentou segurar e o que os estados aumentaram"
-description: "Por que os combustíveis subiram com a guerra, o que o governo federal fez para segurar os preços e o ICMS estadual que muda em 2027."
+seoTitle: "Combustíveis mais caros: guerra e novo ICMS em 2027"
+description: "Combustíveis mais caros: por que subiram com a guerra, o que o governo federal fez para segurar os preços e o ICMS que sobe em 2027."
+keywords:
+  - "combustíveis mais caros"
+  - "preço dos combustíveis 2026"
+  - "guerra e petróleo"
+  - "ICMS combustíveis 2027"
+  - "gasolina mais cara"
+  - "diesel mais caro"
+  - "governo federal combustíveis"
 pubDate: 2026-12-19
 heroImage: ../../assets/articles/combustiveis-2027/thumbnail-combustiveis.jpg
 heroImageAlt: "Capa com o título Combustíveis mais caros em meio à guerra, a frase o que o governo tentou segurar e o que os estados aumentaram e uma bomba de combustível."

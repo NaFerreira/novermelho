@@ -26,7 +26,7 @@ const astroBin = path.join(root, 'node_modules', 'astro', 'bin', 'astro.mjs');
 
 const fixtureEnv = {
 	PUBLIC_GA_ID: 'G-TEST123456',
-	PUBLIC_ADSENSE_CLIENT: 'ca-pub-1234567890123456',
+	// AdSense usa o cliente padrão do projeto; os slots abaixo exercitam os blocos manuais.
 	PUBLIC_ADSENSE_SLOT_HOME: '1111111111',
 	PUBLIC_ADSENSE_SLOT_ARTICLE: '2222222222',
 	PUBLIC_SUPPORT_URL: 'https://apoio.example/novermelho',

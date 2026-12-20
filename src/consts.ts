@@ -7,3 +7,4 @@ export const SITE_AUTHOR = 'Natan Borges Ferreira';
 export const SITE_AUTHOR_PATH = '/sobre/';
 export const SITE_OG_IMAGE = '/og-default.png';
 export const SITE_LOGO = '/logo.png';
+export const SITE_ADSENSE_CLIENT = 'ca-pub-7389204852523305';

@@ -1,6 +1,15 @@
 ---
 title: "Tarifa Hora Certa: entenda como a sua conta de luz vai passar a depender do horário"
-description: "A ANEEL aprovou a Tarifa Hora Certa: o preço da energia muda conforme o horário. Veja quem entra, quando e se a sua conta vai subir."
+seoTitle: "Tarifa Hora Certa: como sua conta de luz vai mudar"
+description: "Tarifa Hora Certa: entenda como a ANEEL vai cobrar a conta de luz por horário, quem entra, quando e se a sua conta vai subir."
+keywords:
+  - "Tarifa Hora Certa"
+  - "Tarifa Hora Certa ANEEL"
+  - "conta de luz por horário"
+  - "tarifa branca"
+  - "energia mais cara no horário de pico"
+  - "quem entra na Tarifa Hora Certa"
+  - "Tarifa Hora Certa 2028"
 pubDate: 2026-12-18
 heroImage: ../../assets/articles/hora-certa/thumbnail-tarifa-hora-certa.png
 heroImageAlt: "Capa com o título Tarifa Hora Certa, um relógio de 24 horas em faixas de preço e a frase: o preço da energia vai mudar conforme o horário em que você usa."

@@ -1,15 +1,21 @@
 import { test, expect } from '@playwright/test';
 import {
 	SERVERS,
+	TEST_IDS,
 	installGoogleMocks,
 	readStoredConsent,
 	storeConsent,
 } from './helpers';
 
-const GOOGLE_SCRIPT = 'script[src*="googletagmanager.com"], script[src*="googlesyndication.com"]';
+const ANALYTICS_SCRIPT = 'script[src*="googletagmanager.com"], script[src*="google-analytics.com"]';
+const ADSENSE_SCRIPT = `script[src*="googlesyndication.com/pagead/js/adsbygoogle.js"][src*="client=${TEST_IDS.adsenseClient}"]`;
+
+function analyticsRequests(requests: string[]): string[] {
+	return requests.filter((url) => /googletagmanager|google-analytics/.test(url));
+}
 
 test.describe('Consentimento de cookies (LGPD)', () => {
-	test('banner sem pré-seleção, botões de igual destaque e nada do Google antes do aceite', async ({
+	test('banner sem pré-seleção, botões de igual destaque, AdSense carregado e Analytics bloqueado antes do aceite', async ({
 		page,
 	}) => {
 		const mocks = await installGoogleMocks(page);
@@ -48,14 +54,17 @@ test.describe('Consentimento de cookies (LGPD)', () => {
 
 		await expect(banner.locator('input[type="checkbox"], input[type="radio"]')).toHaveCount(0);
 		await expect(banner.locator('a[href="/politica-de-privacidade/"]')).toBeVisible();
+		await expect(banner).toContainText('Google AdSense');
+		await expect(banner).toContainText('Google Analytics');
 
-		expect(mocks.requests).toEqual([]);
-		await expect(page.locator(GOOGLE_SCRIPT)).toHaveCount(0);
-		await expect(page.locator('ins.adsbygoogle:visible')).toHaveCount(0);
-		await expect(page.locator('[data-ad-slot]:visible')).toHaveCount(0);
+		await expect(page.locator(ADSENSE_SCRIPT)).toHaveCount(1);
+		await expect(page.locator(ANALYTICS_SCRIPT)).toHaveCount(0);
+		await expect(page.locator('[data-ad-slot][data-ad-position="home"]')).toBeVisible();
+		expect(mocks.requests.some((url) => url.includes('adsbygoogle.js'))).toBe(true);
+		expect(analyticsRequests(mocks.requests)).toEqual([]);
 	});
 
-	test('recusar grava escolha versionada, recarrega sem scripts e preferências reabrem o banner', async ({
+	test('recusar grava escolha versionada, recarrega sem Analytics e preferências reabrem o banner', async ({
 		page,
 	}) => {
 		const mocks = await installGoogleMocks(page);
@@ -73,8 +82,10 @@ test.describe('Consentimento de cookies (LGPD)', () => {
 		expect(stored.choice).toBe('rejected');
 		expect(stored.version).toBe(1);
 		expect(Number.isNaN(Date.parse(stored.decidedAt))).toBe(false);
-		expect(mocks.requests).toEqual([]);
-		await expect(page.locator(GOOGLE_SCRIPT)).toHaveCount(0);
+		expect(analyticsRequests(mocks.requests)).toEqual([]);
+		expect(mocks.requests.some((url) => url.includes('adsbygoogle.js'))).toBe(true);
+		await expect(page.locator(ANALYTICS_SCRIPT)).toHaveCount(0);
+		await expect(page.locator(ADSENSE_SCRIPT)).toHaveCount(1);
 
 		await page.locator('footer [data-cookie-preferences]').click();
 		await expect(page.locator('[data-cookie-banner]')).toBeVisible();
@@ -85,9 +96,13 @@ test.describe('Consentimento de cookies (LGPD)', () => {
 		await expect(page.locator('[data-cookie-banner] [data-consent-choice="rejected"]')).toBeVisible();
 	});
 
-	test('aceitar grava a escolha e só então carrega GA4 e AdSense', async ({ page }) => {
+	test('aceitar grava a escolha e carrega o GA4; AdSense já estava presente', async ({ page }) => {
 		const mocks = await installGoogleMocks(page);
 		await page.goto('/');
+
+		await expect(page.locator(ADSENSE_SCRIPT)).toHaveCount(1);
+		await expect(page.locator(ANALYTICS_SCRIPT)).toHaveCount(0);
+		expect(analyticsRequests(mocks.requests)).toEqual([]);
 
 		await page.getByRole('button', { name: 'Aceitar' }).click();
 		await expect(page.locator('[data-cookie-banner]')).toBeHidden();
@@ -100,19 +115,13 @@ test.describe('Consentimento de cookies (LGPD)', () => {
 		await expect(
 			page.locator('script[src*="googletagmanager.com/gtag/js"][src*="G-TEST123456"]'),
 		).toHaveCount(1);
-		await expect(
-			page.locator(
-				'script[src*="googlesyndication.com/pagead/js/adsbygoogle.js"][src*="ca-pub-1234567890123456"]',
-			),
-		).toHaveCount(1);
+		await expect(page.locator(ADSENSE_SCRIPT)).toHaveCount(1);
 		expect(mocks.requests.some((url) => url.includes('googletagmanager.com/gtag/js'))).toBe(true);
 		expect(mocks.requests.some((url) => url.includes('adsbygoogle.js'))).toBe(true);
 		await expect(page.locator('[data-ad-slot][data-ad-position="home"]')).toBeVisible();
 	});
 
-	test('revogar consentimento recarrega sem GA4 e sem AdSense, mantendo o conteúdo', async ({
-		page,
-	}) => {
+	test('revogar consentimento recarrega sem GA4, mantendo AdSense e conteúdo', async ({ page }) => {
 		await installGoogleMocks(page);
 		await storeConsent(page, 'accepted');
 		await page.goto('/blog/imposto-10/');
@@ -126,19 +135,20 @@ test.describe('Consentimento de cookies (LGPD)', () => {
 
 		const stored = (await readStoredConsent(page)) as { choice: string };
 		expect(stored.choice).toBe('rejected');
-		await expect(page.locator(GOOGLE_SCRIPT)).toHaveCount(0);
-		await expect(page.locator('[data-ad-slot]:visible')).toHaveCount(0);
+		await expect(page.locator(ANALYTICS_SCRIPT)).toHaveCount(0);
+		await expect(page.locator(ADSENSE_SCRIPT)).toHaveCount(1);
 		await expect(page.locator('article h1')).toHaveText('Imposto 10: teste de listagem');
 	});
 
-	test('consentimento com versão antiga reabre o banner e não carrega scripts', async ({ page }) => {
+	test('consentimento com versão antiga reabre o banner e não carrega Analytics', async ({ page }) => {
 		const mocks = await installGoogleMocks(page);
 		await storeConsent(page, 'accepted', { version: 0 });
 		await page.goto('/');
 
 		await expect(page.locator('[data-cookie-banner]')).toBeVisible();
-		await expect(page.locator(GOOGLE_SCRIPT)).toHaveCount(0);
-		expect(mocks.requests).toEqual([]);
+		await expect(page.locator(ANALYTICS_SCRIPT)).toHaveCount(0);
+		await expect(page.locator(ADSENSE_SCRIPT)).toHaveCount(1);
+		expect(analyticsRequests(mocks.requests)).toEqual([]);
 	});
 
 	test('sem anúncio em 404, estado vazio de categoria, home vazia e página de apoio', async ({

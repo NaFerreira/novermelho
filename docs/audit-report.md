@@ -204,3 +204,33 @@ Natan escolheu corrigir todos os itens P1, P2 e P3. Status após as correções 
 > Você pode me pedir para executar estas ações uma a uma, todas de uma vez ou na ordem que preferir.
 >
 > Rode `/impeccable audit` novamente depois das correções para acompanhar a nota.
+
+## Auditoria incremental — 2026-12-19 (Google AdSense, Caminho B)
+
+> Escopo: apenas o bloco de ativação do Google AdSense (script/meta no `<head>`, `public/ads.txt`, cliente padrão, banner de cookies, Política de Privacidade e testes). Método: revisão PonyTail do diff, `npm run build`, suíte Playwright nas 3 larguras e inspeção do HTML de produção (home, artigo e 404).
+
+**Resultado técnico:**
+- `npm run build` concluiu sem erros.
+- **165 testes Playwright passando** (55 cenários × 375/768/1280 px), sem erros de console ou requisições falhas.
+- HTML gerado: home e artigo contêm o script `adsbygoogle.js?client=ca-pub-7389204852523305` com `async` e `crossorigin="anonymous"`, a meta `google-adsense-account` e o `ads.txt` com a linha exata `google.com, pub-7389204852523305, DIRECT, f08c47fec0942fa0`; 404 `noindex` mantém a meta e não carrega o script.
+- Banner e Política foram atualizados para refletir que o AdSense carrega ao visitar o site e que somente o Google Analytics depende do aceite.
+
+**Achados priorizados (não corrigidos nesta etapa):**
+- **[P1 — operacional/legal]** O script do AdSense é requisitado antes do consentimento (decisão explícita de Natan pelo Caminho B). A Política passou a declarar legítimo interesse (art. 7º, IX, da LGPD) para anúncios; recomenda-se revisão jurídica antes do deploy e, se desejado, configuração de consentimento para publicidade personalizada no painel do Google. Correção depende de decisão de produto/legal.
+- **[P3 — configuração]** Sem `PUBLIC_ADSENSE_SLOT_HOME` e `PUBLIC_ADSENSE_SLOT_ARTICLE` no deploy, apenas o script global/Auto ads atua; os blocos manuais de anúncio na home e no artigo continuam desativados por configuração. Informar os IDs de slot no painel do AdSense se quiser ativá-los.
+
+## Auditoria incremental — 2026-12-20 (SEO técnico, breadcrumb, "Leia também" e categorias)
+
+> Escopo: apenas as mudanças do bloco de SEO (title/description/`seoTitle`/`keywords`, meta do Search Console, `lastmod` no sitemap, breadcrumb visível, artigos relacionados, páginas `/categoria/<id>/` e testes). Método: revisão PonyTail, `npm run build`, suíte Playwright nas 3 larguras, inspeção do HTML final e do sitemap.
+
+**Resultado técnico:**
+- `npm run build` concluiu sem erros; **174 testes Playwright passando** (58 cenários × 375/768/1280 px).
+- Títulos finais medidos no HTML de produção: Lei Rouanet **52**, Combustíveis **51**, Tarifa Hora Certa **50** caracteres (≤ 60). O H1 e o `headline` do `BlogPosting` mantêm o título completo.
+- `BlogPosting` com `keywords`; breadcrumb visível + `BreadcrumbList` com Home > categoria > artigo; "Leia também" com até 3 artigos (mesma categoria primeiro, depois recentes), fora do elemento do artigo para não poluir o conteúdo nem o tempo de leitura.
+- Páginas `/categoria/impostos/` e `/categoria/como-funciona/` geradas em produção com `CollectionPage`, `BreadcrumbList`, H1, descrição e links para outras editorias; categorias sem artigos publicados não geram rota nem entram no sitemap (evita página vazia indexável).
+- Sitemap com `<lastmod>` nos artigos; meta `google-site-verification` presente em todas as páginas.
+- Breadcrumb e links de categoria com alvo de toque mínimo de 44 px; foco visível herdado dos links do sistema; cards relacionados usam o mesmo `PostCard` (imagens lazy, `alt` e proporção preservados).
+
+**Achados priorizados (não corrigidos nesta etapa):**
+- **[P3 — editorial]** O artigo da Lei Rouanet mantém legendas em itálico abaixo das duas imagens do corpo, conforme as instruções do pacote recebido; o design brief orienta evitar legendas abaixo de imagens. Decisão editorial de Natan (manter ou remover as legendas).
+- **[Informativo — externo]** A verificação no Google Search Console depende de Natan concluir a propriedade e enviar `https://novermelho.blog.naferreira.com.br/sitemap-index.xml`; o código de verificação já está no HTML. Nenhuma consulta real ao Search Console foi testada.
